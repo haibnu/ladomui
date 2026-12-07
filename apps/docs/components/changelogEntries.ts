@@ -31,6 +31,14 @@ const SCROLL = (what: { en: string; tr: string }): ChangelogEntry => ({
   tr: `${what.tr} artık üzerine gelince ve kaydırırken görünen ince ScrollArea çubuklarıyla kayıyor.`,
 });
 
+// 2026-12-07: in the Dark theme the soft colors are dark tints (config/dark-soft-colors.json); Figma kept the pale Light ones.
+const DARK_SOFT = (what: { en: string; tr: string }): ChangelogEntry => ({
+  date: '2026-12-07',
+  pr: 69,
+  en: `In the Dark theme, ${what.en} is a dark tint of its color instead of the pale Light one, so the text on it stays readable.`,
+  tr: `Koyu temada ${what.tr} açık temadaki soluk renk yerine kendi renginin koyu bir tonu; üstündeki yazı okunur kalıyor.`,
+});
+
 // 2026-11-19, PR #59: dropdown panels animate when they open.
 const OPEN_MOTION = (what: { en: string; tr: string }): ChangelogEntry => ({
   date: '2026-11-19',
@@ -87,18 +95,18 @@ const DIALOG: ChangelogEntry[] = [
 ];
 
 export const CHANGELOG: Record<string, ChangelogEntry[]> = {
-  alert: [ROLES, first()],
-  avatar: [first()],
+  alert: [DARK_SOFT({ en: 'the background', tr: 'zemin' }), ROLES, first()],
+  avatar: [DARK_SOFT({ en: 'the initials and icon background', tr: 'baş harf ve ikon zemini' }), first()],
   badge: [TABLE_TAG, ROLES, first()],
   breadcrumb: [OPEN_MOTION({ en: 'path menu', tr: 'Yol menüsü' }), FLIP({ en: 'path menu', tr: 'yol menüsü' }), SCROLL({ en: 'path menu', tr: 'Yol menüsü' }), UNCLIPPED({ en: 'path menu', tr: 'yol menüsü' }), ROLES, first()],
-  button: [ROLES, first()],
-  cell: [ROLES, first()],
+  button: [DARK_SOFT({ en: 'the soft fill (ghost hover, loading, disabled)', tr: 'soft dolgu (ghost hover, loading, disabled)' }), ROLES, first()],
+  cell: [DARK_SOFT({ en: 'the selected and destructive hover background', tr: 'seçili ve destructive hover zemini' }), ROLES, first()],
   checkbox: [
     { date: '2026-11-19', pr: 59, en: 'Checking draws the check in from the start side; the indeterminate dash grows from the middle (motion tokens; off with reduced motion).', tr: 'İşaretleyince tik baştan çizilerek beliriyor; indeterminate çizgi ortadan büyüyor (motion tokenları; hareket azaltma açıkken yok).' },
     ROLES,
     first(),
   ],
-  chips: [TABLE_TAG, ROLES, first()],
+  chips: [{ date: '2026-12-07', pr: 69, en: 'In the Dark theme, unselected tone chips use a dark tint of their color with lighter text (the new --color-<tone>-soft-foreground tokens) instead of the pale Light fill with shade text.', tr: 'Koyu temada seçili olmayan tonlu chipler, açık temadaki soluk zemin ve koyu yazı yerine kendi renginin koyu tonu üstünde daha açık yazı kullanıyor (yeni --color-<ton>-soft-foreground tokenları).' }, TABLE_TAG, ROLES, first()],
   'color-input': [
     BOX_FOCUS,
     {
@@ -119,7 +127,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     { ...first('2026-11-10'), pr: 8 },
   ],
-  'date-picker': [
+  'date-picker': [DARK_SOFT({ en: 'the range band', tr: 'aralık bandı' }),
     {
       date: '2026-11-27',
       pr: 67,
@@ -149,7 +157,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   ],
   drawer: DIALOG,
   dropdown: [OPEN_MOTION({ en: 'panel', tr: 'Panel' }), SCROLL({ en: 'panel', tr: 'Panel' }), first()],
-  'empty-state': [
+  'empty-state': [DARK_SOFT({ en: 'the error badge', tr: 'hata rozeti' }),
     {
       date: '2026-11-02',
       en: 'First release; Selectbox shows it when a search finds nothing.',
@@ -167,7 +175,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     { ...first('2026-11-10'), pr: 11, en: 'First release, with paste cleanup of a leading 0 or country code.', tr: 'İlk sürüm; yapıştırırken baştaki 0 ya da ülke kodu siliniyor.' },
   ],
-  hint: [first()],
+  hint: [{ date: '2026-12-07', pr: 69, en: 'The info text uses --color-info-soft-foreground: the Figma dark teal in Light, a light blue in the Dark theme, where the dark teal could not be read.', tr: 'Info metni --color-info-soft-foreground kullanıyor: açık temada Figma’daki koyu petrol rengi, koyu temada okunmadığı için açık mavi.' }, first()],
   input: [
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell (Pro) a search field is white with a thin line.', tr: 'AppShell (Pro) içinde arama alanı beyaz ve ince çizgili.' },
     BOX_FOCUS,
@@ -192,8 +200,8 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   ],
   'item-selector': [ROLES, first()],
   label: [first()],
-  loader: [ROLES, first()],
-  modal: [
+  loader: [DARK_SOFT({ en: 'the bar track and the secondary spinner background', tr: 'bar izi ve secondary spinner zemini' }), ROLES, first()],
+  modal: [DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
     {
       date: '2026-11-24',
       pr: 64,
@@ -202,8 +210,8 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     ...DIALOG,
   ],
-  'bottom-nav': [{ ...first('2026-11-14'), en: 'First release: a bar of links at the bottom of the screen for mobile web apps. Toasts open above it.', tr: 'İlk sürüm: mobil web uygulamaları için ekranın altında bir bağlantı barı. Toast’lar onun üstünde açılır.' }],
-  'nav-menu': [
+  'bottom-nav': [DARK_SOFT({ en: 'the active pill', tr: 'aktif hap zemini' }), { ...first('2026-11-14'), en: 'First release: a bar of links at the bottom of the screen for mobile web apps. Toasts open above it.', tr: 'İlk sürüm: mobil web uygulamaları için ekranın altında bir bağlantı barı. Toast’lar onun üstünde açılır.' }],
+  'nav-menu': [DARK_SOFT({ en: 'the active item', tr: 'aktif öğe' }),
     SCROLL({ en: 'SidebarNav body', tr: 'SidebarNav gövdesi' }),
     {
       date: '2026-11-10',
@@ -238,9 +246,9 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     first(),
   ],
-  stepper: [ROLES, first()],
-  switch: [first()],
-  tab: [
+  stepper: [DARK_SOFT({ en: 'the current step background', tr: 'geçerli adım zemini' }), ROLES, first()],
+  switch: [DARK_SOFT({ en: 'the hover and error track', tr: 'hover ve hata izi' }), first()],
+  tab: [DARK_SOFT({ en: 'the selected secondary tab', tr: 'seçili secondary sekme' }),
     {
       date: '2026-11-26',
       pr: 66,
@@ -262,7 +270,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     ROLES,
     first(),
   ],
-  table: [
+  table: [DARK_SOFT({ en: 'the selected row', tr: 'seçili satır' }),
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell (Pro) the table has a thin line in place of the shadow and its header row has no fill.', tr: 'AppShell (Pro) içinde tablo gölge yerine ince bir çizgi alıyor, başlık satırı dolgusuz.' },
     TABLE_TAG,
     {
@@ -331,7 +339,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     first('2026-11-03'),
   ],
-  'app-sidebar': [
+  'app-sidebar': [DARK_SOFT({ en: 'the active item', tr: 'aktif öğe' }),
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell the menu shares the gray ground, its current item is outlined on white, and nested items hang from a thin line. The footer stacks its parts with a small gap. New account (the signed-in person at the very foot, the Avatar alone in the rail), headerActions (e.g. notifications beside the logo) and collapsedHeader (e.g. the logo’s symbol in the rail).', tr: 'AppShell içinde menü gri zemini paylaşıyor, seçili öğe beyaz zeminde çerçeveli ve iç içe öğeler ince bir çizgiye bağlı. Alt kısım parçalarını küçük bir boşlukla alt alta diziyor. Yeni account (en altta oturum açmış kişi, şeritte yalnız Avatar), headerActions (örneğin logonun yanında bildirimler) ve collapsedHeader (örneğin şeritte logonun sembolü).' },
     {
       date: '2026-11-11',
