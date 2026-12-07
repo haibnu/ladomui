@@ -120,7 +120,7 @@
     --color-opacity-32: #ffffff52;
     --color-primary-natural: #40c79a;
     --color-primary-shade: #108b69;
-    --color-primary-soft: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface-level-1));
+    --color-primary-soft: color-mix(in srgb, var(--color-primary-foreground) 20%, var(--color-surface-level-1));
     --color-primary-tint: #77deb8;
     --color-secondary: #1b3325;
     --color-secondary-natural: #2d4839;
@@ -171,7 +171,7 @@
   --color-opacity-32: #ffffff52;
   --color-primary-natural: #40c79a;
   --color-primary-shade: #108b69;
-  --color-primary-soft: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface-level-1));
+  --color-primary-soft: color-mix(in srgb, var(--color-primary-foreground) 20%, var(--color-surface-level-1));
   --color-primary-tint: #77deb8;
   --color-secondary: #1b3325;
   --color-secondary-natural: #2d4839;
