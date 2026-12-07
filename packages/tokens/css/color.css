@@ -99,12 +99,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --color-error-soft: color-mix(in srgb, var(--color-error) 16%, var(--color-surface-level-1));
     --color-foreground-ghost-emphasis: var(--color-static-white-alpha-24);
     --color-foreground-high-emphasis: var(--color-static-white-alpha-96);
     --color-foreground-level-1: var(--color-static-white);
     --color-foreground-level-2: var(--color-static-black);
     --color-foreground-low-emphasis: var(--color-static-white-alpha-40);
     --color-foreground-medium-emphasis: var(--color-static-white-alpha-72);
+    --color-info-soft: color-mix(in srgb, var(--color-info) 16%, var(--color-surface-level-1));
     --color-invert-opacity-0: #00022800;
     --color-invert-opacity-8: #00022814;
     --color-invert-opacity-12: #0002281f;
@@ -118,7 +120,7 @@
     --color-opacity-32: #ffffff52;
     --color-primary-natural: #40c79a;
     --color-primary-shade: #108b69;
-    --color-primary-soft: #d4f7e6;
+    --color-primary-soft: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface-level-1));
     --color-primary-tint: #77deb8;
     --color-secondary: #1b3325;
     --color-secondary-natural: #2d4839;
@@ -134,7 +136,7 @@
     --color-success: #00bb82;
     --color-success-natural: #00ce8f;
     --color-success-shade: #008158;
-    --color-success-soft: #e6fcf5;
+    --color-success-soft: color-mix(in srgb, var(--color-success) 16%, var(--color-surface-level-1));
     --color-success-tint: #00c78a;
     --color-surface-background: #030805;
     --color-surface-background-invert: #fafafa;
@@ -143,16 +145,19 @@
     --color-surface-level-3: #2b2b2b;
     --color-surface-level-4: #343434;
     --color-tertiary-natural: var(--color-surface-level-3);
+    --color-warning-soft: color-mix(in srgb, var(--color-warning) 16%, var(--color-surface-level-1));
   }
 }
 
 :root[data-theme="dark"] {
+  --color-error-soft: color-mix(in srgb, var(--color-error) 16%, var(--color-surface-level-1));
   --color-foreground-ghost-emphasis: var(--color-static-white-alpha-24);
   --color-foreground-high-emphasis: var(--color-static-white-alpha-96);
   --color-foreground-level-1: var(--color-static-white);
   --color-foreground-level-2: var(--color-static-black);
   --color-foreground-low-emphasis: var(--color-static-white-alpha-40);
   --color-foreground-medium-emphasis: var(--color-static-white-alpha-72);
+  --color-info-soft: color-mix(in srgb, var(--color-info) 16%, var(--color-surface-level-1));
   --color-invert-opacity-0: #00022800;
   --color-invert-opacity-8: #00022814;
   --color-invert-opacity-12: #0002281f;
@@ -166,7 +171,7 @@
   --color-opacity-32: #ffffff52;
   --color-primary-natural: #40c79a;
   --color-primary-shade: #108b69;
-  --color-primary-soft: #d4f7e6;
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface-level-1));
   --color-primary-tint: #77deb8;
   --color-secondary: #1b3325;
   --color-secondary-natural: #2d4839;
@@ -182,7 +187,7 @@
   --color-success: #00bb82;
   --color-success-natural: #00ce8f;
   --color-success-shade: #008158;
-  --color-success-soft: #e6fcf5;
+  --color-success-soft: color-mix(in srgb, var(--color-success) 16%, var(--color-surface-level-1));
   --color-success-tint: #00c78a;
   --color-surface-background: #030805;
   --color-surface-background-invert: #fafafa;
@@ -191,11 +196,17 @@
   --color-surface-level-3: #2b2b2b;
   --color-surface-level-4: #343434;
   --color-tertiary-natural: var(--color-surface-level-3);
+  --color-warning-soft: color-mix(in srgb, var(--color-warning) 16%, var(--color-surface-level-1));
 }
 
 :root {
   --color-primary-foreground: var(--color-primary);
   --color-primary-line: var(--color-primary);
+  --color-primary-soft-foreground: var(--color-primary-shade);
+  --color-info-soft-foreground: var(--color-on-info);
+  --color-success-soft-foreground: var(--color-success-shade);
+  --color-error-soft-foreground: var(--color-error-shade);
+  --color-warning-soft-foreground: var(--color-warning-shade);
   --color-chart-1: oklch(from var(--color-primary) min(l, 0.55) c h);
   --color-chart-2: oklch(from var(--color-primary) 0.64 max(c, 0.14) calc(h + 150));
   --color-chart-3: oklch(from var(--color-primary) 0.84 calc(c * 0.5) h);
@@ -206,6 +217,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --color-primary-soft-foreground: var(--color-primary-foreground);
+    --color-info-soft-foreground: var(--color-info-natural);
+    --color-success-soft-foreground: var(--color-success-natural);
+    --color-error-soft-foreground: var(--color-error-natural);
+    --color-warning-soft-foreground: var(--color-warning-natural);
     --color-chart-1: oklch(from var(--color-primary) max(l, 0.72) c h);
     --color-chart-2: oklch(from var(--color-primary) 0.74 max(c, 0.14) calc(h + 150));
     --color-chart-3: oklch(from var(--color-primary) 0.42 calc(c * 0.6) h);
@@ -216,6 +232,11 @@
 }
 
 :root[data-theme="dark"] {
+  --color-primary-soft-foreground: var(--color-primary-foreground);
+  --color-info-soft-foreground: var(--color-info-natural);
+  --color-success-soft-foreground: var(--color-success-natural);
+  --color-error-soft-foreground: var(--color-error-natural);
+  --color-warning-soft-foreground: var(--color-warning-natural);
   --color-chart-1: oklch(from var(--color-primary) max(l, 0.72) c h);
   --color-chart-2: oklch(from var(--color-primary) 0.74 max(c, 0.14) calc(h + 150));
   --color-chart-3: oklch(from var(--color-primary) 0.42 calc(c * 0.6) h);
