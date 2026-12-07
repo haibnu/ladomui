@@ -34,6 +34,7 @@ const SCROLL = (what: { en: string; tr: string }): ChangelogEntry => ({
 // 2026-12-07: in the Dark theme the soft colors are dark tints (config/dark-soft-colors.json); Figma kept the pale Light ones.
 const DARK_SOFT = (what: { en: string; tr: string }): ChangelogEntry => ({
   date: '2026-12-07',
+  pr: 69,
   en: `In the Dark theme, ${what.en} is a dark tint of its color instead of the pale Light one, so the text on it stays readable.`,
   tr: `Koyu temada ${what.tr} açık temadaki soluk renk yerine kendi renginin koyu bir tonu; üstündeki yazı okunur kalıyor.`,
 });
@@ -105,7 +106,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     ROLES,
     first(),
   ],
-  chips: [{ date: '2026-12-07', en: 'In the Dark theme, unselected tone chips use a dark tint of their color with lighter text (the new --color-<tone>-soft-foreground tokens) instead of the pale Light fill with shade text.', tr: 'Koyu temada seçili olmayan tonlu chipler, açık temadaki soluk zemin ve koyu yazı yerine kendi renginin koyu tonu üstünde daha açık yazı kullanıyor (yeni --color-<ton>-soft-foreground tokenları).' }, TABLE_TAG, ROLES, first()],
+  chips: [{ date: '2026-12-07', pr: 69, en: 'In the Dark theme, unselected tone chips use a dark tint of their color with lighter text (the new --color-<tone>-soft-foreground tokens) instead of the pale Light fill with shade text.', tr: 'Koyu temada seçili olmayan tonlu chipler, açık temadaki soluk zemin ve koyu yazı yerine kendi renginin koyu tonu üstünde daha açık yazı kullanıyor (yeni --color-<ton>-soft-foreground tokenları).' }, TABLE_TAG, ROLES, first()],
   'color-input': [
     BOX_FOCUS,
     {
@@ -174,7 +175,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     { ...first('2026-11-10'), pr: 11, en: 'First release, with paste cleanup of a leading 0 or country code.', tr: 'İlk sürüm; yapıştırırken baştaki 0 ya da ülke kodu siliniyor.' },
   ],
-  hint: [{ date: '2026-12-07', en: 'The info text uses --color-info-soft-foreground: the Figma dark teal in Light, a light blue in the Dark theme, where the dark teal could not be read.', tr: 'Info metni --color-info-soft-foreground kullanıyor: açık temada Figma’daki koyu petrol rengi, koyu temada okunmadığı için açık mavi.' }, first()],
+  hint: [{ date: '2026-12-07', pr: 69, en: 'The info text uses --color-info-soft-foreground: the Figma dark teal in Light, a light blue in the Dark theme, where the dark teal could not be read.', tr: 'Info metni --color-info-soft-foreground kullanıyor: açık temada Figma’daki koyu petrol rengi, koyu temada okunmadığı için açık mavi.' }, first()],
   input: [
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell (Pro) a search field is white with a thin line.', tr: 'AppShell (Pro) içinde arama alanı beyaz ve ince çizgili.' },
     BOX_FOCUS,
