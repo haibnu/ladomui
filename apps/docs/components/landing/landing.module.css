@@ -459,8 +459,15 @@ a.heroButton:focus-visible,
 }
 
 .cardTitle {
-  font: 500 24px/32px var(--lp-text);
+  min-inline-size: 0;
+  font: 500 20px/28px var(--lp-text);
   color: var(--lp-ink);
+}
+
+/* The Free / Pro label beside a card title: smaller than the eyebrow, so long names fit four to a row. */
+.cardHead .tier {
+  flex: none;
+  font-size: 11px;
 }
 
 .metas {

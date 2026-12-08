@@ -19,7 +19,7 @@ export { Selectbox, type SelectboxOption, type SelectboxProps, type SelectboxSiz
 export { Segment, type SegmentOption, type SegmentProps, type SegmentSize } from './Segment/Segment';
 export { ItemSelector, type ItemSelectorProps } from './ItemSelector/ItemSelector';
 export { Uploader, formatFileSize, type UploaderFile, type UploaderProps } from './Uploader/Uploader';
-export { Calendar, DatePicker, type CalendarProps, type DatePickerProps, type DatePreset, type DateRange } from './DatePicker/DatePicker';
+export { Calendar, DatePicker, type CalendarProps, type DatePickerProps, type DatePickerTime, type DatePreset, type DateRange } from './DatePicker/DatePicker';
 export { TimePicker, type TimePickerProps, type TimeValue } from './TimePicker/TimePicker';
 export { Tabs, type TabsItem, type TabsProps } from './Tabs/Tabs';
 export { BottomNav, BottomNavItem, type BottomNavItemProps, type BottomNavProps } from './BottomNav/BottomNav';
@@ -30,7 +30,7 @@ export { Popover, type PopoverProps } from './Popover/Popover';
 export type { Placement } from './Floating/placement';
 export { Alert, type AlertProps, type AlertTone } from './Alert/Alert';
 export { Toast, ToastProvider, useOptionalToast, useToast, type ToastOptions, type ToastProps, type ToastTone } from './Toast/Toast';
-export { Drawer, Modal, type DrawerProps, type ModalProps, type ModalSize } from './Modal/Modal';
+export { Drawer, Modal, ConfirmModal, type DrawerProps, type ModalProps, type ModalSize, type ConfirmModalProps, type ConfirmModalTone } from './Modal/Modal';
 export { ScrollArea, type ScrollAreaOrientation, type ScrollAreaProps } from './ScrollArea/ScrollArea';
 export { TextMotion, type TextMotionDirection, type TextMotionEffect, type TextMotionProps, type TextMotionTrigger } from './TextMotion/TextMotion';
 export { Table, type TableColumn, type TableProps, type TableSort, type TableSortDirection } from './Table/Table';

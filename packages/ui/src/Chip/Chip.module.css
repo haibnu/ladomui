@@ -127,28 +127,28 @@ button.body {
   --_c: var(--color-primary);
   --_on: var(--color-on-primary);
   --_soft: var(--color-primary-soft);
-  --_shade: var(--color-primary-shade);
+  --_shade: var(--color-primary-soft-foreground);
 }
 
 .chip[data-tone='success'] {
   --_c: var(--color-success);
   --_on: var(--color-on-success);
   --_soft: var(--color-success-soft);
-  --_shade: var(--color-success-shade);
+  --_shade: var(--color-success-soft-foreground);
 }
 
 .chip[data-tone='error'] {
   --_c: var(--color-error);
   --_on: var(--color-on-error);
   --_soft: var(--color-error-soft);
-  --_shade: var(--color-error-shade);
+  --_shade: var(--color-error-soft-foreground);
 }
 
 .chip[data-tone='warning'] {
   --_c: var(--color-warning);
   --_on: var(--color-on-warning);
   --_soft: var(--color-warning-soft);
-  --_shade: var(--color-warning-shade);
+  --_shade: var(--color-warning-soft-foreground);
 }
 
 /* Default is neutral; selected, it turns primary soft. */

@@ -33,6 +33,7 @@ const COPY = {
       'Medium Error puts 8px between the error icon and the arrow, the other states 12px.',
       'Inner Label exists only in Medium. Its resting state shows no label, so code shows the label as the placeholder until the box is focused, opened or filled.',
       'Figma has no search; searchable turns the box itself into a search field: typing in it filters the list.',
+      'onCreate (code only, with searchable) ends the list with an “Add” row when the typed text is not an option, so the user can enter a value the list does not have yet.',
       'floatingLabel (code only, size="large" only) works as on Input: the label rests in the box and moves up, smaller, when the box is focused, open or filled.',
       'Figma draws the list under the box only. When there is no room below in the window (or in a container that clips it), code opens it above, the same gap away.',
     ],
@@ -63,6 +64,8 @@ const COPY = {
       disabled: 'Figma Disable.',
       placeholder: 'Text when nothing is chosen.',
       searchable: 'Makes the box a search field that filters the options.',
+      onCreate: 'With searchable: offers the typed text as a new value in a last row and calls this with it. Add the option and set the value yourself.',
+      createLabel: 'The text of that row, from the typed text.',
       floatingLabel: 'A label inside the box that floats up. Only with size="large".',
       name: 'Form field name.',
     },
@@ -87,6 +90,7 @@ const COPY = {
       'Medium Error’da hata ikonu ile ok arasında 8px, diğer durumlarda 12px var.',
       'Inner Label yalnızca Medium’da var. Duran hâlinde label görünmüyor; kod, kutu odaklanana, açılana ya da dolana kadar label’ı placeholder olarak gösterir.',
       'Figma’da arama yok; searchable kutunun kendisini arama alanına çevirir: kutuya yazılanlar listeyi süzer.',
+      'onCreate (yalnızca kodda, searchable ile) yazılan metin bir seçenek değilse listenin sonuna bir “Ekle” satırı koyar; kullanıcı listede henüz olmayan bir değer girebilir.',
       'floatingLabel (sadece kodda, sadece size="large") Input’taki gibi çalışır: label kutuda durur; kutu odaklanınca, açılınca ya da dolunca küçülüp üste çıkar.',
       'Figma listeyi yalnızca kutunun altında çizer. Pencerede (ya da onu kırpan bir kapsayıcıda) altta yer yoksa kod listeyi aynı boşlukla kutunun üstünde açar.',
     ],
@@ -117,6 +121,8 @@ const COPY = {
       disabled: 'Figma Disable.',
       placeholder: 'Hiçbir şey seçili değilken görünen metin.',
       searchable: 'Kutuyu seçenekleri süzen bir arama alanına çevirir.',
+      onCreate: 'searchable ile: yazılan metni son satırda yeni değer olarak sunar ve seçilince bu metinle çağrılır. Seçeneği ekleyip değeri siz verin.',
+      createLabel: 'O satırın metni; yazılan metinden üretilir.',
       floatingLabel: 'Kutunun içinde duran ve yukarı kayan label. Sadece size="large" ile.',
       name: 'Form alanı adı.',
     },
@@ -226,6 +232,24 @@ const [city, setCity] = useState('');
   <Selectbox options={cities} name="city" searchable />
 </FormField>`}
           />
+          <CodeBlock
+            code={`// A value the list does not have yet: the last row offers the typed text.
+const [tags, setTags] = useState(options);
+const [tag, setTag] = useState('');
+
+<Selectbox
+  options={tags}
+  value={tag}
+  onChange={setTag}
+  searchable
+  onCreate={(text) => {
+    setTags((t) => [...t, { value: text, label: text }]);
+    setTag(text);
+  }}
+  createLabel={(text) => \`Add "\${text}"\`}
+  aria-label="Tag"
+/>`}
+          />
 
           <h2 id="api">{c.api}</h2>
           <p>{c.apiText}</p>
@@ -245,6 +269,8 @@ const [city, setCity] = useState('');
               ['disabled', 'boolean', 'false'],
               ['placeholder', 'string', "'Select'"],
               ['searchable', 'boolean', 'false'],
+              ['onCreate', '(text: string) => void', '—'],
+              ['createLabel', '(text: string) => string', '(t) => `Add "${t}"`'],
               ['name', 'string', '—'],
             ]}
             descriptions={c.props}

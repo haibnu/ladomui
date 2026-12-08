@@ -105,11 +105,10 @@ export function themeCss(theme: CustomTheme) {
   if (brand !== DEFAULT_BRAND) {
     const p = primaryScale(brand);
     out.push(
-      `:root { --color-static-brand-color: ${brand}; }`,
+      `:root { --color-static-brand-color: ${brand}; --color-primary-soft: ${p.soft}; }`,
       `:root, :root[data-theme="dark"] {`,
       `  --color-primary-natural: ${p.natural};`,
       `  --color-primary-tint: ${p.tint};`,
-      `  --color-primary-soft: ${p.soft};`,
       `  --color-primary-shade: ${p.shade};`,
       `  --color-on-primary: ${p.on};`,
       `  --color-on-primary-tint: ${p.onTint};`,

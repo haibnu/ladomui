@@ -18,6 +18,8 @@ function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<CustomTheme> | null;
     if (saved) state = { ...state, theme: { ...DEFAULT_THEME, ...saved } };
+    // The init script applied the CSS saved last time; rewrite it when themeCss has changed since.
+    if (saved && localStorage.getItem(CSS_KEY) !== themeCss(state.theme)) queueMicrotask(() => apply(state.theme));
   } catch {
     // Storage unavailable; start from the default theme.
   }
