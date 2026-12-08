@@ -55,7 +55,7 @@
 .button[data-size='large'] {
   --_pad-y: var(--layout-small);
   --_pad-x: var(--layout-xlarge);
-  --_radius: var(--radius-form-element);
+  --_radius: var(--radius-button);
   --_font: var(--text-ui-text-lead-bold);
   --_font-sub: var(--text-ui-text-lead-regular);
   --_lh: var(--line-height-base);
@@ -64,7 +64,7 @@
 .button[data-size='medium'] {
   --_pad-y: var(--layout-tiny);
   --_pad-x: var(--layout-default);
-  --_radius: var(--radius-form-element);
+  --_radius: var(--radius-button);
   --_font: var(--text-ui-text-bold);
   --_font-sub: var(--text-ui-text-regular);
   --_lh: var(--line-height-base);
@@ -73,7 +73,7 @@
 .button[data-size='small'] {
   --_pad-y: var(--layout-tiny);
   --_pad-x: var(--layout-small);
-  --_radius: var(--radius-form-element-small);
+  --_radius: var(--radius-button-small);
   --_font: var(--text-ui-text-small-bold);
   --_font-sub: var(--text-ui-text-small-regular);
   --_lh: var(--line-height-text-small);
@@ -82,7 +82,7 @@
 .button[data-size='tiny'] {
   --_pad-y: var(--layout-micro);
   --_pad-x: var(--layout-tiny);
-  --_radius: var(--radius-form-element-small);
+  --_radius: var(--radius-button-small);
   --_font: var(--text-ui-text-small-bold);
   --_font-sub: var(--text-ui-text-small-regular);
   --_lh: var(--line-height-text-small);

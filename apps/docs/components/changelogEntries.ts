@@ -31,6 +31,19 @@ const SCROLL = (what: { en: string; tr: string }): ChangelogEntry => ({
   tr: `${what.tr} artık üzerine gelince ve kaydırırken görünen ince ScrollArea çubuklarıyla kayıyor.`,
 });
 
+// 2026-11-19, PR #62: buttons and form fields got their own radius roles.
+const BUTTON_RADIUS: ChangelogEntry = {
+  date: '2026-11-19',
+  pr: 62,
+  en: 'The corners use the --radius-button and --radius-button-small roles, so a theme can round buttons (for example into pills) without changing form fields. The default look is unchanged; Icon Button stays round.',
+  tr: 'Köşeler --radius-button ve --radius-button-small rollerini kullanıyor; bir tema butonları form alanlarından bağımsız yuvarlatabilir (örneğin oval). Varsayılan görünüm aynı; Icon Button yuvarlak kalıyor.',
+};
+const FORM_RADIUS: ChangelogEntry = {
+  date: '2026-11-19',
+  pr: 62,
+  en: 'The corners use the --radius-form and --radius-form-small roles, so a theme can square (or round) form fields without changing buttons. The default look is unchanged.',
+  tr: 'Köşeler --radius-form ve --radius-form-small rollerini kullanıyor; bir tema form alanlarını butonlardan bağımsız köşeli (ya da yuvarlak) yapabilir. Varsayılan görünüm aynı.',
+};
 // 2026-12-07: in the Dark theme the soft colors are dark tints (config/dark-soft-colors.json); Figma kept the pale Light ones.
 const DARK_SOFT = (what: { en: string; tr: string }): ChangelogEntry => ({
   date: '2026-12-07',
@@ -107,6 +120,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
       en: 'Text buttons are at least twice as wide as they are tall (96, 80, 64 and 48px from Large to Tiny), so short labels such as OK or Delete do not look narrow. Icon-only buttons are unchanged.',
       tr: 'Metinli butonlar en az yüksekliklerinin iki katı genişlikte (Large’dan Tiny’ye 96, 80, 64 ve 48px); OK ya da Sil gibi kısa etiketler dar görünmüyor. Yalnız ikonlu butonlar değişmedi.',
     },
+    BUTTON_RADIUS,
     ROLES,
     first(),
   ],
@@ -118,6 +132,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   ],
   chips: [{ date: '2026-12-07', pr: 69, en: 'In the Dark theme, unselected tone chips use a dark tint of their color with lighter text (the new --color-<tone>-soft-foreground tokens) instead of the pale Light fill with shade text.', tr: 'Koyu temada seçili olmayan tonlu chipler, açık temadaki soluk zemin ve koyu yazı yerine kendi renginin koyu tonu üstünde daha açık yazı kullanıyor (yeni --color-<ton>-soft-foreground tokenları).' }, TABLE_TAG, ROLES, first()],
   'color-input': [
+    FORM_RADIUS,
     BOX_FOCUS,
     {
       date: '2026-11-11',
@@ -127,6 +142,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     first('2026-11-11'),
   ],
   'currency-input': [
+    FORM_RADIUS,
     FLIP({ en: 'currency picker list', tr: 'para birimi listesi' }),
     BOX_FOCUS,
     {
@@ -175,6 +191,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
   ],
   'gsm-input': [
+    FORM_RADIUS,
     FLIP({ en: 'country picker list', tr: 'ülke seçici listesi' }),
     BOX_FOCUS,
     {
@@ -187,6 +204,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   ],
   hint: [{ date: '2026-12-07', pr: 69, en: 'The info text uses --color-info-soft-foreground: the Figma dark teal in Light, a light blue in the Dark theme, where the dark teal could not be read.', tr: 'Info metni --color-info-soft-foreground kullanıyor: açık temada Figma’daki koyu petrol rengi, koyu temada okunmadığı için açık mavi.' }, first()],
   input: [
+    FORM_RADIUS,
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell (Pro) a search field is white with a thin line.', tr: 'AppShell (Pro) içinde arama alanı beyaz ve ince çizgili.' },
     BOX_FOCUS,
     {
@@ -208,7 +226,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     first(),
   ],
-  'item-selector': [ROLES, first()],
+  'item-selector': [FORM_RADIUS, ROLES, first()],
   label: [first()],
   loader: [DARK_SOFT({ en: 'the bar track and the secondary spinner background', tr: 'bar izi ve secondary spinner zemini' }), ROLES, first()],
   modal: [DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
@@ -230,20 +248,21 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
       tr: 'İlk sürüm: SidebarNav ve TopNav; satır yüksekliğini değiştirmeyen Tiny badge’lerle.',
     },
   ],
-  'number-input': [BOX_FOCUS, first('2026-11-02')],
-  'otp-input': [first('2026-11-11')],
+  'number-input': [FORM_RADIUS, BOX_FOCUS, first('2026-11-02')],
+  'otp-input': [FORM_RADIUS, first('2026-11-11')],
   pagination: [first()],
   popover: [UNCLIPPED({ en: 'panel', tr: 'panel' }), first()],
   radio: [{ date: '2026-11-19', pr: 59, en: 'Choosing an option grows its dot from the center (motion tokens; off with reduced motion).', tr: 'Seçilen seçeneğin noktası merkezden büyüyor (motion tokenları; hareket azaltma açıkken yok).' }, first()],
   'text-motion': [{ ...first('2026-11-12'), en: 'First release: opt-in text animations (roll, blur, flip, wave) for button and link labels.', tr: 'İlk sürüm: buton ve link etiketleri için isteğe bağlı metin animasyonları (roll, blur, flip, wave).' }],
   'scroll-area': [{ ...first('2026-11-11'), en: 'First release: thin, rounded overlay scrollbars over native scrolling.', tr: 'İlk sürüm: yerel kaydırmanın üstünde ince, yuvarlak kaydırma çubukları.' }],
-  segment: [{ date: '2026-11-12', en: 'The chosen item’s raised pill slides to the newly chosen item, timed by the motion tokens (still with reduced motion). Items that are not chosen get a slightly darker background on hover.', tr: 'Seçili öğenin kabarık zemini yeni seçilen öğeye kayarak geçiyor; süre animasyon tokenlarından geliyor (hareket azaltma açıkken kaymıyor). Seçili olmayan öğelerin zemini üzerine gelince hafifçe koyulaşıyor.' }, ROLES, first()],
+  segment: [FORM_RADIUS, { date: '2026-11-12', en: 'The chosen item’s raised pill slides to the newly chosen item, timed by the motion tokens (still with reduced motion). Items that are not chosen get a slightly darker background on hover.', tr: 'Seçili öğenin kabarık zemini yeni seçilen öğeye kayarak geçiyor; süre animasyon tokenlarından geliyor (hareket azaltma açıkken kaymıyor). Seçili olmayan öğelerin zemini üzerine gelince hafifçe koyulaşıyor.' }, ROLES, first()],
   selectbox: [
     {
       date: '2026-12-08',
       en: 'Searchable selectboxes take onCreate: when the typed text is not an option, the list ends with a row that adds it. An open searchable list now also stays above the boxes that follow.',
       tr: 'Aranabilir selectbox’lar onCreate alıyor: yazılan metin bir seçenek değilse listenin sonunda onu ekleyen bir satır çıkıyor. Açık aranabilir liste de artık sonraki kutuların üstünde kalıyor.',
     },
+    FORM_RADIUS,
     OPEN_MOTION({ en: 'list', tr: 'Liste' }),
     FLIP({ en: 'list', tr: 'liste' }),
     {
@@ -302,7 +321,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     first(),
   ],
-  textarea: [BOX_FOCUS, first('2026-11-02')],
+  textarea: [FORM_RADIUS, BOX_FOCUS, first('2026-11-02')],
   'time-picker': [SCROLL({ en: 'hour, minute and second columns', tr: 'Saat, dakika ve saniye sütunları' }), first()],
   toast: [
     {
@@ -329,6 +348,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     first(),
   ],
   uploader: [
+    FORM_RADIUS,
     {
       date: '2026-11-10',
       pr: 9,
