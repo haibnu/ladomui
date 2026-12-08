@@ -229,6 +229,11 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   'scroll-area': [{ ...first('2026-11-11'), en: 'First release: thin, rounded overlay scrollbars over native scrolling.', tr: 'İlk sürüm: yerel kaydırmanın üstünde ince, yuvarlak kaydırma çubukları.' }],
   segment: [{ date: '2026-11-12', en: 'The chosen item’s raised pill slides to the newly chosen item, timed by the motion tokens (still with reduced motion). Items that are not chosen get a slightly darker background on hover.', tr: 'Seçili öğenin kabarık zemini yeni seçilen öğeye kayarak geçiyor; süre animasyon tokenlarından geliyor (hareket azaltma açıkken kaymıyor). Seçili olmayan öğelerin zemini üzerine gelince hafifçe koyulaşıyor.' }, ROLES, first()],
   selectbox: [
+    {
+      date: '2026-12-08',
+      en: 'Searchable selectboxes take onCreate: when the typed text is not an option, the list ends with a row that adds it. An open searchable list now also stays above the boxes that follow.',
+      tr: 'Aranabilir selectbox’lar onCreate alıyor: yazılan metin bir seçenek değilse listenin sonunda onu ekleyen bir satır çıkıyor. Açık aranabilir liste de artık sonraki kutuların üstünde kalıyor.',
+    },
     OPEN_MOTION({ en: 'list', tr: 'Liste' }),
     FLIP({ en: 'list', tr: 'liste' }),
     {

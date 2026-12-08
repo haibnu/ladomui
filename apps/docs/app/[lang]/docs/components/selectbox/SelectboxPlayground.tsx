@@ -15,13 +15,13 @@ const SIZES: SelectboxSize[] = ['large', 'medium', 'small', 'tiny'];
 const FIGMA_TYPE: Record<Type, string> = { basic: 'Basic', inner: 'Inner Label', multiselect: 'Multiselect', chip: 'Chip' };
 const COPY = {
   en: {
-    type: 'Type', size: 'Size', state: 'State', error: 'Error', disabled: 'Disabled', fluid: 'Fluid', searchable: 'Searchable', floating: 'Floating label (large)', withField: 'With label and hint',
-    figma: 'Figma variant', code: 'Code', label: 'City', hint: 'Where you live', placeholder: 'Select a city', search: 'Search',
+    type: 'Type', size: 'Size', state: 'State', error: 'Error', disabled: 'Disabled', fluid: 'Fluid', searchable: 'Searchable', creatable: 'Add typed values (onCreate)', floating: 'Floating label (large)', withField: 'With label and hint',
+    figma: 'Figma variant', code: 'Code', label: 'City', hint: 'Where you live', placeholder: 'Select a city', search: 'Search', add: (t: string) => `Add "${t}"`,
     cities: ['Istanbul', 'Ankara', 'Izmir', 'Bursa', 'Antalya', 'Eskişehir', 'Trabzon'],
   },
   tr: {
-    type: 'Tip', size: 'Boyut', state: 'Durum', error: 'Hata', disabled: 'Pasif', fluid: 'Tam genişlik', searchable: 'Aranabilir', floating: 'Floating label (large)', withField: 'Label ve hint ile',
-    figma: 'Figma varyantı', code: 'Kod', label: 'Şehir', hint: 'Yaşadığınız şehir', placeholder: 'Şehir seçin', search: 'Ara',
+    type: 'Tip', size: 'Boyut', state: 'Durum', error: 'Hata', disabled: 'Pasif', fluid: 'Tam genişlik', searchable: 'Aranabilir', creatable: 'Yazılanı ekle (onCreate)', floating: 'Floating label (large)', withField: 'Label ve hint ile',
+    figma: 'Figma varyantı', code: 'Kod', label: 'Şehir', hint: 'Yaşadığınız şehir', placeholder: 'Şehir seçin', search: 'Ara', add: (t: string) => `“${t}” ekle`,
     cities: ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya', 'Eskişehir', 'Trabzon'],
   },
 };
@@ -38,6 +38,8 @@ export function SelectboxPlayground() {
   const [disabled, setDisabled] = useState(false);
   const [fluid, setFluid] = useState(true);
   const [searchable, setSearchable] = useState(false);
+  const [creatable, setCreatable] = useState(false);
+  const [added, setAdded] = useState<string[]>([]);
   const [withField, setWithField] = useState(false);
   const [one, setOne] = useState<string>('');
   const [many, setMany] = useState<string[]>([]);
@@ -46,7 +48,14 @@ export function SelectboxPlayground() {
   // The floating label works on Large only (it replaces the inner label there).
   const floating = size === 'large' && floatingOn && type !== 'inner';
   const shownSize = size;
-  const options = c.cities.map((label) => ({ value: label.toLocaleLowerCase('en'), label }));
+  const options = [...c.cities, ...added].map((label) => ({ value: label.toLocaleLowerCase('en'), label }));
+  const create = searchable && creatable;
+  const onCreate = (text: string) => {
+    const value = text.toLocaleLowerCase('en');
+    setAdded((a) => [...a, text]);
+    if (multiple) setMany((m) => [...m, value]);
+    else setOne(value);
+  };
   const multiple = type === 'multiselect' || type === 'chip';
   const common = {
     options,
@@ -55,6 +64,8 @@ export function SelectboxPlayground() {
     disabled,
     searchable,
     searchPlaceholder: c.search,
+    onCreate: create ? onCreate : undefined,
+    createLabel: c.add,
     placeholder: c.placeholder,
     innerLabel: type === 'inner' ? c.label : undefined,
     'data-state': state === 'default' ? undefined : state,
@@ -76,6 +87,7 @@ export function SelectboxPlayground() {
     type === 'chip' && 'display="chips"',
     !fluid && 'fluid={false}',
     searchable && 'searchable',
+    create && 'onCreate={addOption}',
     error && 'error',
     disabled && 'disabled',
     'value={value}',
@@ -93,6 +105,7 @@ export function SelectboxPlayground() {
     [c.disabled, disabled, setDisabled],
     [c.fluid, fluid, setFluid],
     [c.searchable, searchable, setSearchable],
+    ...(searchable ? [[c.creatable, creatable, setCreatable] as [string, boolean, (v: boolean) => void]] : []),
     [c.withField, withField, setWithField],
   ];
 

@@ -7,8 +7,9 @@
   vertical-align: top;
 }
 
-/* While open, the list sits above the boxes that follow (there is no z-index token yet). */
-.selectbox:has(> [aria-expanded='true']) {
+/* While open, the list sits above the boxes that follow (there is no z-index token yet). The
+   searchable box's field sits deeper than the button, hence the descendant match. */
+.selectbox:has([aria-expanded='true']) {
   z-index: 1;
 }
 
