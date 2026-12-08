@@ -32,7 +32,7 @@ components from `@/components/ladom`.
 
 `components/ladom/index.ts` is generated: it re-exports the public modules of each installed
 component (the ones the registry lists, e.g. `Agenda/Agenda`), not its internal files, so names
-such as Agenda's internal `Segment` type never clash with the `Segment` component. Since 0.3.4;
+such as Agenda's internal `Segment` type never clash with the `Segment` component. Since 0.3.6;
 `update` rewrites an older index the same way.
 
 ## Pro components

@@ -1,0 +1,32 @@
+{
+  "$description": "Code-side Dark values for the soft colors; the Figma Dark mode is not final. In Figma, info-soft, warning-soft and error-soft keep their Light value in Dark, and success-soft and primary-soft take other pale tints, so Alert, Chip, selected cells, rows and tabs, Avatar and the other soft fills stayed pale on the dark surfaces and their light text could not be read. In Dark each is its own color mixed into surface level 1: 16% for the status colors, 20% for primary, which mixes --color-primary-foreground: the step of the brand the CLI lightens for dark surfaces, so a black or very dark brand still gives a visible fill. The mix is CSS (color-mix), so it follows a brand set by Customize or the CLI's theme.css, which now set primary-soft for Light only. The soft-foreground tokens are the text color of a tone on its soft fill and on the surfaces (Chip, Hint): the Figma Light color (the shade, on-info for info) and the lighter natural color in Dark, where those are too dark (for primary, --color-primary-foreground, which the CLI lightens for dark brands). Secondary and tertiary soft are unchanged.",
+  "soft": {
+    "primary/primary-soft": "color-mix(in srgb, var(--color-primary-foreground) 20%, var(--color-surface-level-1))",
+    "info/info-soft": "color-mix(in srgb, var(--color-info) 16%, var(--color-surface-level-1))",
+    "success/success-soft": "color-mix(in srgb, var(--color-success) 16%, var(--color-surface-level-1))",
+    "error/error-soft": "color-mix(in srgb, var(--color-error) 16%, var(--color-surface-level-1))",
+    "warning/warning-soft": "color-mix(in srgb, var(--color-warning) 16%, var(--color-surface-level-1))"
+  },
+  "softForeground": {
+    "primary": {
+      "light": "primary/primary-shade",
+      "dark": "--color-primary-foreground"
+    },
+    "info": {
+      "light": "info/on-info",
+      "dark": "info/info-natural"
+    },
+    "success": {
+      "light": "success/success-shade",
+      "dark": "success/success-natural"
+    },
+    "error": {
+      "light": "error/error-shade",
+      "dark": "error/error-natural"
+    },
+    "warning": {
+      "light": "warning/warning-shade",
+      "dark": "warning/warning-natural"
+    }
+  }
+}
