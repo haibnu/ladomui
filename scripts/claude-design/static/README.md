@@ -18,7 +18,7 @@ Ladom UI is the design system of Ladom products: quiet neutral surfaces, one bra
 - `color-primary` (the brand gray) fills the main action and marks selection; text on it is `color-on-primary`. Its `-soft` step is the selected background of cells, chips and tabs.
 - The brand color as text or an icon on a surface is `color-primary-foreground`, as a line (field focus border, tab indicator, checkbox border) `color-primary-line`. They equal `color-primary` for Ladom; when an app sets a light brand color, they become a darker step of it so they stay readable (4.5:1 for text, 3:1 for lines).
 - Status colors are `success`, `error`, `warning`, `info`, each with `-soft` (background), `-tint`, `-natural`, `-shade` steps and an `on-` color. Use them for status only: a filled badge, an alert, a hint, a destructive action (`error`). Always pair the color with words.
-- Contrast: white `on-` text on the solid `success`, `warning` and `info` fills stays under 4.5:1. Use those fills for icons, badges and short labels, not for paragraphs; on soft backgrounds, write the text in `color-foreground-high-emphasis`.
+- Contrast: white `on-` text on the solid `success`, `warning` and `info` fills stays under 4.5:1. Use those fills for icons, badges and short labels, not for paragraphs; on soft backgrounds, write the text in `color-foreground-high-emphasis`, or in the tone itself with `color-<tone>-soft-foreground` (a tag, a status pill). Soft backgrounds are pale in Light and dark tints in Dark; both texts stay readable in each.
 - Dark theme follows the device setting (`prefers-color-scheme`); `data-theme="dark"` or `"light"` fixes it. It is not final in Figma: primary stays the light brand gray, and some secondary steps carry green leftovers.
 
 ### Type

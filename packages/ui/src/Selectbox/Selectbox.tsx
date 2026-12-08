@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { IconArrowBottom, IconArrowTop, IconError, IconSearch } from '@ladom/icons';
+import { IconAdd, IconArrowBottom, IconArrowTop, IconError, IconSearch } from '@ladom/icons';
 import { Badge } from '../Badge/Badge';
 import { Cell } from '../Cell/Cell';
 import { EmptyState } from '../EmptyState/EmptyState';
@@ -54,6 +54,12 @@ type Common = {
   searchPlaceholder?: string;
   /** Shown in the list when the search matches nothing (a small EmptyState). */
   noResultsLabel?: string;
+  /** Searchable only: when the typed text is not an option's label, the list ends with a row that
+   *  offers it as a new value. Choosing that row calls onCreate with the trimmed text; add the
+   *  option and set the value in the handler. */
+  onCreate?: (text: string) => void;
+  /** The text of that row. Defaults to `Add "<text>"`. */
+  createLabel?: (text: string) => string;
   /** Form field name; the value is submitted through hidden inputs. */
   name?: string;
   id?: string;
@@ -91,6 +97,8 @@ export function Selectbox(props: SelectboxProps) {
     searchable = false,
     searchPlaceholder = 'Search',
     noResultsLabel = 'No results',
+    onCreate,
+    createLabel = (text: string) => `Add "${text}"`,
     name,
     id,
     className,
@@ -120,10 +128,17 @@ export function Selectbox(props: SelectboxProps) {
   useUnclipped(panel, open, { flip: true });
   const typed = useRef({ text: '', at: 0 });
 
-  const visible = useMemo(
-    () => (query ? options.filter((o) => o.label.toLocaleLowerCase().includes(query.toLocaleLowerCase())) : options),
-    [options, query],
-  );
+  // The row that turns the typed text into a new value (onCreate) comes after the matches.
+  const createValue = `${uid}-create`;
+  const createText = searchable && onCreate ? query.trim() : '';
+  const visible = useMemo((): SelectboxOption[] => {
+    const q = query.toLocaleLowerCase();
+    const matches = query ? options.filter((o) => o.label.toLocaleLowerCase().includes(q)) : options;
+    const exact = options.some((o) => o.label.toLocaleLowerCase() === createText.toLocaleLowerCase());
+    return createText && !exact
+      ? [...matches, { value: createValue, label: createLabel(createText), iconLeft: <IconAdd /> }]
+      : matches;
+  }, [options, query, createText, createValue, createLabel]);
   const chosen = options.filter((o) => selected.includes(o.value));
 
   const commit = (next: string[]) => {
@@ -148,6 +163,12 @@ export function Selectbox(props: SelectboxProps) {
 
   const pick = (option: SelectboxOption | undefined) => {
     if (!option || option.disabled) return;
+    if (option.value === createValue) {
+      onCreate?.(createText);
+      if (multiple) setQuery('');
+      else hide();
+      return;
+    }
     if (multiple) {
       commit(selected.includes(option.value) ? selected.filter((v) => v !== option.value) : [...selected, option.value]);
     } else {
@@ -393,7 +414,7 @@ export function Selectbox(props: SelectboxProps) {
                 id={optionId(i)}
                 role="option"
                 size={cellSize}
-                control={multiple ? 'checkbox' : undefined}
+                control={multiple && o.value !== createValue ? 'checkbox' : undefined}
                 selected={selected.includes(o.value)}
                 aria-selected={selected.includes(o.value)}
                 aria-disabled={o.disabled || undefined}

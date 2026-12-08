@@ -16,7 +16,15 @@ const colorRoles = await readJson('config/color-roles.json');
 const chartColors = await readJson('config/chart-colors.json');
 const radiusRoles = await readJson('config/radius-roles.json');
 const darkShadows = await readJson('config/dark-shadows.json');
+const darkSoft = await readJson('config/dark-soft-colors.json');
 const selectors = modeSelectors(breakpoints);
+
+// Dark soft colors: the Figma Dark mode keeps the pale Light tints; see config/dark-soft-colors.json.
+for (const [name, value] of Object.entries(darkSoft.soft)) {
+  const v = vars.get(key('02 Theme', name));
+  if (!v) throw new Error(`config/dark-soft-colors.json: unknown theme color ${name}`);
+  v.values = { ...v.values, Dark: value };
+}
 
 // Figma variables that are not design tokens.
 const isExcluded = (k, v) =>
@@ -109,6 +117,17 @@ for (const [name, role] of Object.entries(radiusRoles)) {
   const k = key('03 Token', role.value);
   if (!vars.has(k)) errors.push(`config/radius-roles.json: ${name} points to unknown radius ${role.value}`);
   extras('radius').push({ name: `--radius-${name}`, value: `var(${cssName(k)})`, source: role.usedFor });
+}
+
+// Text on a soft fill: the shade in Light, the natural color in Dark; see config/dark-soft-colors.json.
+for (const [tone, c] of Object.entries(darkSoft.softForeground)) {
+  // A reference is a theme color, or a code-side color token (--color-…) such as a color role.
+  const ref = (r) => (r.startsWith('--') ? `var(${r})` : themeVar(r));
+  for (const r of [c.light, c.dark]) {
+    const known = r.startsWith('--') ? Object.prototype.hasOwnProperty.call(colorRoles, r.slice('--color-'.length)) : vars.has(key('02 Theme', r));
+    if (!known) errors.push(`config/dark-soft-colors.json: ${tone} points to unknown color ${r}`);
+  }
+  extras('color').push({ name: `--color-${tone}-soft-foreground`, value: ref(c.light), dark: ref(c.dark), source: `Text in the ${tone} color on its soft fill and on the surfaces (Chip, Hint)` });
 }
 
 // Chart series colors: derived from the brand in CSS, with a Dark value; see config/chart-colors.json.

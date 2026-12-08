@@ -30,12 +30,13 @@ npx ladom-ui init --button-radius full --form-radius square   # pill buttons, sq
 
 :root {
   --color-static-brand-color: #2563eb;
+  /* Light only: in Dark the tokens mix the brand into the dark surface. */
+  --color-primary-soft: #ebf1fd;
 }
 :root,
 :root[data-theme="dark"] {
   --color-primary-natural: #346dec;
   --color-primary-tint: #4b7eee;
-  --color-primary-soft: #ebf1fd;
   --color-primary-shade: #153885;
   --color-on-primary: #ffffff;
   --color-on-primary-tint: var(--color-static-white-alpha-64);

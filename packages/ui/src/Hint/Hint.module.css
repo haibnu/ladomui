@@ -42,7 +42,7 @@
 }
 
 .hint[data-tone='info'] {
-  --_fg: var(--color-on-info);
+  --_fg: var(--color-info-soft-foreground);
   --_badge-bg: var(--color-info);
   --_glyph: var(--color-on-info);
 }
