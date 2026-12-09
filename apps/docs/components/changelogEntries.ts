@@ -333,6 +333,11 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   'time-picker': [SCROLL({ en: 'hour, minute and second columns', tr: 'Saat, dakika ve saniye sütunları' }), first()],
   toast: [
     {
+      date: '2026-12-09',
+      en: 'Toasts show above an open Modal and stay clickable; before, the Modal covered them.',
+      tr: 'Toast’lar açık bir Modal’ın üstünde görünüyor ve tıklanabiliyor; önceden Modal onları örtüyordu.',
+    },
+    {
       date: '2026-11-14',
       en: 'The stack opens above a fixed BottomNav instead of covering it.',
       tr: 'Yığın, sabit bir BottomNav’ın üstüne binmek yerine onun üstünde açılıyor.',

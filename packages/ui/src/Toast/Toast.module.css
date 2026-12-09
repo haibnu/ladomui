@@ -87,12 +87,20 @@
 }
 
 /* The stack of ToastProvider: bottom center, newest last. It sits above a fixed BottomNav, which
-   writes its height to --ladom-bottom-nav-height while it is on screen. */
+   writes its height to --ladom-bottom-nav-height while it is on screen. It is a manual popover
+   (in the top layer, above a Modal), so the browser's popover box styles are reset. */
 .stack {
   position: fixed;
   inset-inline: 0;
-  inset-block-end: calc(var(--ladom-bottom-nav-height, 0px) + var(--space-xlarge));
+  inset-block: auto calc(var(--ladom-bottom-nav-height, 0px) + var(--space-xlarge));
   z-index: 1;
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
   transition: inset-block-end var(--motion-fade-default);
   display: flex;
   flex-direction: column;

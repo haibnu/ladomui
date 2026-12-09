@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, forwardRef, useCallback, useContext, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { IconClose, IconInfo } from '@ladom/icons';
 import { Button } from '../Button/Button';
 import styles from './Toast.module.css';
@@ -91,15 +92,48 @@ export function ToastProvider({ children, closeLabel = 'Close' }: { children: Re
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  // A Modal is a <dialog> in the browser's top layer, above every z-index, and it makes the rest of
+  // the page inert. So while a Modal is open the stack is rendered inside it (its toasts stay
+  // clickable), and the stack is a manual popover: in the top layer too, fixed to the viewport
+  // and shown again after each new toast so it stays above. Browsers without popover keep the
+  // fixed stack.
+  const stack = useRef<HTMLDivElement>(null);
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+  const count = entries.length;
+  const newest = entries[count - 1]?.toastId;
+
+  useEffect(() => {
+    if (count === 0) return;
+    const find = () => {
+      const open = document.querySelectorAll<HTMLDialogElement>('dialog:modal');
+      setHost(open[open.length - 1] ?? null);
+    };
+    find();
+    const observer = new MutationObserver(find);
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'], childList: true });
+    return () => observer.disconnect();
+  }, [count]);
+
+  useEffect(() => {
+    const el = stack.current;
+    if (!el || typeof el.showPopover !== 'function') return;
+    if (el.matches(':popover-open')) el.hidePopover();
+    if (count > 0) el.showPopover();
+  }, [count, newest, host]);
+
+  // Errors are announced right away; the rest politely.
+  const region = (
+    <div ref={stack} popover="manual" className={styles.stack} role="region" aria-label="Notifications">
+      {entries.map(({ toastId, duration: _d, ...e }) => (
+        <Toast key={toastId} {...e} role={e.tone === 'error' ? 'alert' : 'status'} closeLabel={e.closeLabel ?? closeLabel} onClose={() => dismiss(toastId)} />
+      ))}
+    </div>
+  );
+
   return (
     <ToastContext.Provider value={{ toast, dismiss }}>
       {children}
-      {/* Errors are announced right away; the rest politely. */}
-      <div className={styles.stack} role="region" aria-label="Notifications">
-        {entries.map(({ toastId, duration: _d, ...e }) => (
-          <Toast key={toastId} {...e} role={e.tone === 'error' ? 'alert' : 'status'} closeLabel={e.closeLabel ?? closeLabel} onClose={() => dismiss(toastId)} />
-        ))}
-      </div>
+      {host ? createPortal(region, host) : region}
     </ToastContext.Provider>
   );
 }
