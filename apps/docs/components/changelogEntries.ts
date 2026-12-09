@@ -198,7 +198,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
   ],
   'gsm-input': [
-    { date: '2026-12-09', en: 'CountryFlag (a country’s flag by its code) is exported, for country pickers of your own.', tr: 'CountryFlag (ülke koduyla bayrak) dışa aktarılıyor; kendi ülke seçicileriniz için.' },
+    { date: '2026-12-09', pr: 74, en: 'CountryFlag (a country’s flag by its code) is exported, for country pickers of your own.', tr: 'CountryFlag (ülke koduyla bayrak) dışa aktarılıyor; kendi ülke seçicileriniz için.' },
     FORM_RADIUS,
     FLIP({ en: 'country picker list', tr: 'ülke seçici listesi' }),
     BOX_FOCUS,
@@ -312,7 +312,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     ROLES,
     first(),
   ],
-  table: [{ date: '2026-12-09', en: 'Inside a Card the table keeps surface/level-1 with a thin line around it, and inside an inset AppShell the line is drawn over the rows, so a row’s hover fill no longer hides it.', tr: 'Card içinde tablo surface/level-1 kalıyor ve çevresinde ince bir çizgi var; inset AppShell içinde çizgi satırların üstünde çiziliyor, satırın hover zemini artık onu örtmüyor.' }, DARK_SOFT({ en: 'the selected row', tr: 'seçili satır' }),
+  table: [{ date: '2026-12-09', pr: 74, en: 'Inside a Card the table keeps surface/level-1 with a thin line around it, and inside an inset AppShell the line is drawn over the rows, so a row’s hover fill no longer hides it.', tr: 'Card içinde tablo surface/level-1 kalıyor ve çevresinde ince bir çizgi var; inset AppShell içinde çizgi satırların üstünde çiziliyor, satırın hover zemini artık onu örtmüyor.' }, DARK_SOFT({ en: 'the selected row', tr: 'seçili satır' }),
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell (Pro) the table has a thin line in place of the shadow and its header row has no fill.', tr: 'AppShell (Pro) içinde tablo gölge yerine ince bir çizgi alıyor, başlık satırı dolgusuz.' },
     TABLE_TAG,
     {
@@ -392,7 +392,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
   ],
   'app-shell': [
-    { date: '2026-12-09', en: 'The ground around the inset panel can be tinted with --app-shell-ground; the frame’s cover takes the same color. The frame sits over whatever the page makes sticky (up to z-index 9), so a sticky bar never covers its round corners.', tr: 'Inset panelin çevresindeki zemin --app-shell-ground ile renklendirilebiliyor; çerçevenin örtüsü de aynı rengi alıyor. Çerçeve sayfanın yapışık öğelerinin (z-index 9’a kadar) üstünde duruyor; yapışık bir çubuk yuvarlak köşeleri örtmüyor.' },
+    { date: '2026-12-09', pr: 74, en: 'The ground around the inset panel can be tinted with --app-shell-ground; the frame’s cover takes the same color. The frame sits over whatever the page makes sticky (up to z-index 9), so a sticky bar never covers its round corners.', tr: 'Inset panelin çevresindeki zemin --app-shell-ground ile renklendirilebiliyor; çerçevenin örtüsü de aynı rengi alıyor. Çerçeve sayfanın yapışık öğelerinin (z-index 9’a kadar) üstünde duruyor; yapışık bir çubuk yuvarlak köşeleri örtmüyor.' },
     { date: '2026-12-09', pr: 73, en: 'In the inset look the panel’s frame stays in place: the page scrolls with the window inside it, and the space around the panel always shows. A scrolling box around the shell sets --app-shell-height (e.g. 100cqb).', tr: 'Inset görünümde panelin çerçevesi yerinde duruyor: sayfa pencereyle birlikte çerçevenin içinde kayıyor, panelin çevresindeki boşluk hep görünüyor. Kayan bir kutunun içindeki kabukta --app-shell-height verilir (örneğin 100cqb).' },
     { date: '2026-11-19', pr: 60, en: 'New look, as the default (variant inset): on wider screens the page sits in a rounded panel on a gray ground and the side menu shares that ground. variant="flat" keeps the earlier look. With no header slots the header only shows on phones. The header sits in the panel lined up with the page, and its line shows once the page scrolls under it; the side menu’s Tooltips open over the page.', tr: 'Yeni görünüm, varsayılan olarak (variant inset): geniş ekranda sayfa gri bir zeminde yuvarlak köşeli bir panelde, kenar menü o zeminde. variant="flat" önceki görünümü korur. Başlık slotları boşsa başlık yalnızca telefonda görünür. Başlık panelin içinde sayfayla hizalı duruyor, çizgisi sayfa altına kayınca beliriyor; kenar menünün Tooltip’leri sayfanın üstünde açılıyor.' },
     { date: '2026-11-11', en: 'First release: side menu, sticky header and page; on phones the menu moves to a Drawer.', tr: 'İlk sürüm: kenar menüsü, yapışkan başlık ve sayfa; telefonda menü bir Drawer’a geçiyor.' },
@@ -414,7 +414,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
       tr: 'Row görünümü: sütun başlıkları ve her satırın arkasında şeffaf bir marka rengi çubuğu olan küçük bir tablo, “sayfa başına ziyaret” listelerindeki gibi. Çubuklar ilk göründüklerinde büyüyerek gelir.',
     },{ date: '2026-11-11', en: 'First release: labelled bars for amounts, and Meter for a single bar.', tr: 'İlk sürüm: miktarlar için etiketli çubuklar ve tek çubuklu Meter.' }],
   'card': [
-    { date: '2026-12-09', en: 'A Card that holds a Table or another Card is the outer layer: surface/level-2, with the surface/level-1 table or card inside. A Table placed straight in the Card runs to 4px from its sides.', tr: 'İçinde Table ya da başka bir Card olan Card dış katman oluyor: surface/level-2, içindeki tablo ya da kart surface/level-1. Card’ın doğrudan içindeki Table kenarlara 4px kalıyor.' },
+    { date: '2026-12-09', pr: 74, en: 'A Card that holds a Table or another Card is the outer layer: surface/level-2, with the surface/level-1 table or card inside. A Table placed straight in the Card runs to 4px from its sides.', tr: 'İçinde Table ya da başka bir Card olan Card dış katman oluyor: surface/level-2, içindeki tablo ya da kart surface/level-1. Card’ın doğrudan içindeki Table kenarlara 4px kalıyor.' },
     { date: '2026-11-19', pr: 60, en: 'Inside an AppShell a thin line takes the place of the shadow.', tr: 'AppShell içinde gölgenin yerini ince bir çizgi alıyor.' },
     {
       date: '2026-11-11',
