@@ -334,6 +334,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   toast: [
     {
       date: '2026-12-09',
+      pr: 76,
       en: 'Toasts show above an open Modal and stay clickable; before, the Modal covered them.',
       tr: 'Toast’lar açık bir Modal’ın üstünde görünüyor ve tıklanabiliyor; önceden Modal onları örtüyordu.',
     },
