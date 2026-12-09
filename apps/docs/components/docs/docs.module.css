@@ -167,6 +167,9 @@
 }
 
 .fullscreenFrame {
+  /* The AppShell inside scrolls in this box, not the window: its panel frame takes the box's height. */
+  container-type: size;
+  --app-shell-height: 100cqb;
   overflow: auto;
   border: var(--border);
   border-radius: var(--radius-card);
