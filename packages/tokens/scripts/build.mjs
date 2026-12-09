@@ -17,6 +17,14 @@ const chartColors = await readJson('config/chart-colors.json');
 const radiusRoles = await readJson('config/radius-roles.json');
 const darkShadows = await readJson('config/dark-shadows.json');
 const darkSoft = await readJson('config/dark-soft-colors.json');
+const tabletModal = await readJson('config/tablet-modal-sizes.json');
+
+// Tablet modal widths: the Desktop value instead of Figma's 375px; see config/tablet-modal-sizes.json.
+for (const name of tabletModal.fromDesktop) {
+  const v = vars.get(key('03 Token', name));
+  if (!v) throw new Error(`config/tablet-modal-sizes.json: unknown variable ${name}`);
+  v.values = { ...v.values, Tablet: v.values.Desktop };
+}
 const selectors = modeSelectors(breakpoints);
 
 // Dark soft colors: the Figma Dark mode keeps the pale Light tints; see config/dark-soft-colors.json.

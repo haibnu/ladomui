@@ -1,0 +1,8 @@
+{
+  "$description": "Code-side Tablet values for the modal widths; agreed with the design owner (2026-12-09). Figma sets every modal to 375px in its Tablet mode, so on tablets and small desktops (768-1279px wide) a medium or large modal was as narrow as on a phone. In Tablet each listed token takes its Desktop value instead; Modal already caps its width at the screen width minus the side spacing, so a large modal fills a tablet screen. Mobile keeps the Figma 375px.",
+  "fromDesktop": [
+    "component-tokens/modal/small-size",
+    "component-tokens/modal/medium-size",
+    "component-tokens/modal/large-size"
+  ]
+}
