@@ -91,7 +91,7 @@ export function Table<T>({
   const some = !all && keys.some((k) => selected.includes(k));
 
   return (
-    <ScrollArea orientation="horizontal" className={styles.frame}>
+    <ScrollArea orientation="horizontal" className={styles.frame} data-table-frame="">
       <table className={[styles.table, className].filter(Boolean).join(' ')} {...rest}>
         {caption != null && <caption className={styles.caption}>{caption}</caption>}
         <colgroup>
