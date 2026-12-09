@@ -13,7 +13,7 @@ const COPY = {
   en: {
     description: 'A dialog in the middle of the page, over a dimmed overlay: a confirmation, a short form, a message that needs an answer.',
     sizes: 'Sizes',
-    sizesText: 'Small, Medium and Large follow the modal size tokens: 433, 657 and 1105px on desktop, the full width minus a margin on mobile. The header has the title, an optional description and the close button; the footer holds the actions, the main one last.',
+    sizesText: 'Small, Medium and Large follow the modal size tokens: 433, 657 and 1105px on desktop and tablet (never wider than the screen minus a margin), 375px on mobile. The header has the title, an optional description and the close button; the footer holds the actions, the main one last.',
     tokens: 'Tokens',
     usage: 'Usage',
     usageText: 'Keep the open state in the page and close it in onClose. Use a ghost tertiary Button for the secondary action and a solid one for the main action; the error tone for destructive actions.',
@@ -43,7 +43,7 @@ const COPY = {
   tr: {
     description: 'Kararmış bir overlay üzerinde, sayfanın ortasında bir diyalog: bir onay, kısa bir form, cevap bekleyen bir mesaj.',
     sizes: 'Boyutlar',
-    sizesText: 'Small, Medium ve Large modal boyut tokenlarını izler: masaüstünde 433, 657 ve 1105px, mobilde kenar boşluğu bırakan tam genişlik. Başlıkta başlık, isteğe bağlı açıklama ve kapatma butonu; alt bölümde eylemler, ana eylem en sonda.',
+    sizesText: 'Small, Medium ve Large modal boyut tokenlarını izler: masaüstünde ve tablette 433, 657 ve 1105px (ekrandan kenar boşluğu kadar dar kalır), mobilde 375px. Başlıkta başlık, isteğe bağlı açıklama ve kapatma butonu; alt bölümde eylemler, ana eylem en sonda.',
     tokens: 'Tokenlar',
     usage: 'Kullanım',
     usageText: 'Açık durumunu sayfada tutun, onClose içinde kapatın. İkincil eylem için ghost tertiary, ana eylem için solid bir Button kullanın; geri alınamaz eylemlerde error tonu.',

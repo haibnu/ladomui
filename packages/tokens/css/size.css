@@ -12,9 +12,9 @@
 
 @media (width < 1280px) {
   :root:not([data-device]) {
-    --modal-large-size: 375px;
-    --modal-medium-size: 375px;
-    --modal-small-size: 375px;
+    --modal-large-size: 1105px;
+    --modal-medium-size: 657px;
+    --modal-small-size: 433px;
     --page-full-content: 0px;
     --page-medium-content: 0px;
     --page-small-content: 0px;
@@ -33,9 +33,9 @@
 }
 
 :root[data-device="tablet"] {
-  --modal-large-size: 375px;
-  --modal-medium-size: 375px;
-  --modal-small-size: 375px;
+  --modal-large-size: 1105px;
+  --modal-medium-size: 657px;
+  --modal-small-size: 433px;
   --page-full-content: 0px;
   --page-medium-content: 0px;
   --page-small-content: 0px;

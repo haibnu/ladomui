@@ -8,6 +8,13 @@ export type ChangelogEntry = { date: string; pr?: number; en: string; tr: string
 const FIRST = { en: 'First release.', tr: 'İlk sürüm.' };
 const first = (date = '2026-10-29'): ChangelogEntry => ({ date, ...FIRST });
 
+// 2026-12-09: on tablets and small desktops modals keep their desktop width instead of 375px.
+const TABLET_MODAL: ChangelogEntry = {
+  date: '2026-12-09',
+  en: 'On tablets and small desktops (768–1279px) Small, Medium and Large keep their desktop width (433, 657, 1105px), capped at the screen width; the Drawer is 433px there. Before, all were 375px as on phones.',
+  tr: 'Tablet ve küçük masaüstlerinde (768–1279px) Small, Medium ve Large masaüstü genişliğini (433, 657, 1105px) koruyor, ekran genişliğini aşmıyor; Drawer orada 433px. Önceden hepsi telefondaki gibi 375px idi.',
+};
+
 // 2026-11-06, PR #5: components moved their primary text, icons and lines to the primary roles.
 const ROLES: ChangelogEntry = {
   date: '2026-11-06',
@@ -181,7 +188,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     ROLES,
     first(),
   ],
-  drawer: DIALOG,
+  drawer: [TABLET_MODAL, ...DIALOG],
   dropdown: [OPEN_MOTION({ en: 'panel', tr: 'Panel' }), SCROLL({ en: 'panel', tr: 'Panel' }), first()],
   'empty-state': [DARK_SOFT({ en: 'the error badge', tr: 'hata rozeti' }),
     {
@@ -229,7 +236,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   'item-selector': [FORM_RADIUS, ROLES, first()],
   label: [first()],
   loader: [DARK_SOFT({ en: 'the bar track and the secondary spinner background', tr: 'bar izi ve secondary spinner zemini' }), ROLES, first()],
-  modal: [DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
+  modal: [TABLET_MODAL, DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
     {
       date: '2026-11-24',
       pr: 64,
