@@ -116,10 +116,16 @@ export function ToastProvider({ children, closeLabel = 'Close' }: { children: Re
 
   useEffect(() => {
     const el = stack.current;
-    if (!el || typeof el.showPopover !== 'function') return;
+    // A stack left in a Modal that has just been removed is disconnected until the re-render
+    // that moves it back; showPopover would throw there, and the next render shows it again.
+    if (!el || typeof el.showPopover !== 'function' || !el.isConnected) return;
     if (el.matches(':popover-open')) el.hidePopover();
     if (count > 0) el.showPopover();
   }, [count, newest, host]);
+
+  // The Modal found last time may be closed or gone by now (it is only watched while toasts are
+  // shown), so the stack goes in it only while it is still open on the page.
+  const target = host?.isConnected && host.open ? host : null;
 
   // Errors are announced right away; the rest politely.
   const region = (
@@ -133,7 +139,7 @@ export function ToastProvider({ children, closeLabel = 'Close' }: { children: Re
   return (
     <ToastContext.Provider value={{ toast, dismiss }}>
       {children}
-      {host ? createPortal(region, host) : region}
+      {target ? createPortal(region, target) : region}
     </ToastContext.Provider>
   );
 }
