@@ -255,7 +255,7 @@ return h('div', { style: { display: 'grid', gap: 12 } },
     name: 'Breadcrumb', group: 'Navigation', height: 200,
     summary: 'A compact path control before the page title: a back button and a toggle that opens the pages above in a menu.',
     use: ['Put it before the title of every page below the top level (PageHeader `breadcrumb`), even one level down, in place of a lone back button.', 'List the path from the top: the page the person came from (e.g. the list, with `href`), then the current page (e.g. the record\'s name); `onBack` goes to the item before it.'],
-    provides: '`items` (`{ label, href?, onClick? }`), `onBack`, `backLabel`, `menuLabel`.',
+    provides: '`items` (`{ label, href?, onClick? }`), `onBack`, `backLabel`, `menuLabel`, `surface` (auto, level-1, level-2: the surface it sits on; the pill takes the other level).',
     code: `return h('div', { style: { minHeight: 170 } }, h(Breadcrumb, { items: [{ label: 'Projects' }, { label: 'Ladom UI' }, { label: 'Settings' }], onBack: () => {}, defaultOpen: true }));`,
   },
   {
