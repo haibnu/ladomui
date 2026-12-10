@@ -317,3 +317,10 @@
 .donut > [role='table'] {
   flex: 1 1 var(--grid-column-2);
 }
+
+/* The More page (phones): the pages that do not fit in the BottomNav, as a list. */
+.more {
+  block-size: auto;
+  background: none;
+  box-shadow: none;
+}
