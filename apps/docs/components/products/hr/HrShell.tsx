@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 import {
   IconAnalytics,
   IconContacts,
@@ -10,6 +10,7 @@ import {
   IconDashboard,
   IconDateRange,
   IconDateTime,
+  IconDots,
   IconNotification,
   IconSearch,
   IconSetting,
@@ -18,7 +19,7 @@ import {
   IconReportChart,
   IconTransactions,
 } from '@ladom/icons';
-import { Badge, ToastProvider } from '@ladom/ui';
+import { Badge, BottomNav, BottomNavItem, ToastProvider } from '@ladom/ui';
 import { AppShell, AppSidebar, AppSidebarItem, AppSidebarSection } from '@ladom/ui/pro';
 import { href } from '@/i18n';
 import { useLocale } from '../../useLocale';
@@ -39,9 +40,17 @@ const PAGES = [
   { key: 'reports', path: '/reports', icon: IconReportChart },
 ] as const;
 
-const SOON = [IconAnalytics, IconLead, IconTransactions];
+export const SOON = [IconAnalytics, IconLead, IconTransactions];
 
-/** The HR demo app: an AppShell with an AppSidebar (a Drawer on phones) around each screen. The foot
+/** On phones the first four pages are in the BottomNav; the rest are listed on the More page. */
+export const PHONE_PAGES = 4;
+export { PAGES };
+
+/** Opens the search Modal; the More page lists search with the other items of the menu foot. */
+export const HrOpenSearch = createContext<() => void>(() => {});
+
+/** The HR demo app: an AppShell with an AppSidebar around each screen; on phones a BottomNav with a
+ *  More page holds the menu instead. The foot
  *  of the menu holds search (a Modal), notifications and settings above the signed-in person; the sticky
  *  header holds the screen's title (HrHeader) on the left and its actions on the right. */
 export function HrShell({ children }: { children: ReactNode }) {
@@ -108,9 +117,11 @@ export function HrShell({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider closeLabel={c.employees.close}>
+      <HrOpenSearch.Provider value={() => setSearching(true)}>
       <HrHeaderSlots.Provider value={{ title: titleSlot, actions: actionsSlot }}>
         <AppShell
           offsetTop="var(--customize-bar-height)"
+          phoneMenu={false}
           menuLabel={c.nav.menu}
           closeLabel={c.employees.close}
           sidebar={({ drawer }) => menu(drawer)}
@@ -119,6 +130,25 @@ export function HrShell({ children }: { children: ReactNode }) {
         >
           {children}
         </AppShell>
+        <BottomNav aria-label={c.nav.phoneNav} mobileOnly>
+          {PAGES.slice(0, PHONE_PAGES).map((p) => {
+            const Icon = p.icon;
+            const to = base + p.path;
+            return (
+              <BottomNavItem key={p.key} as={Link} href={to} icon={<Icon />} badge={p.key === 'leave' ? pending : undefined} current={pathname === to}>
+                {c.nav[p.key]}
+              </BottomNavItem>
+            );
+          })}
+          <BottomNavItem
+            as={Link}
+            href={`${base}/more`}
+            icon={<IconDots />}
+            current={pathname === `${base}/more` || PAGES.slice(PHONE_PAGES).some((p) => pathname === base + p.path)}
+          >
+            {c.nav.more}
+          </BottomNavItem>
+        </BottomNav>
         <HrSearch
           open={searching}
           onClose={() => setSearching(false)}
@@ -126,6 +156,7 @@ export function HrShell({ children }: { children: ReactNode }) {
           employeesHref={`${base}/employees`}
         />
       </HrHeaderSlots.Provider>
+      </HrOpenSearch.Provider>
     </ToastProvider>
   );
 }

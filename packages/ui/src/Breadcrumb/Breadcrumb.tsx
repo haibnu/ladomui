@@ -26,15 +26,55 @@ export type BreadcrumbProps = HTMLAttributes<HTMLElement> & {
   menuLabel?: string;
   /** Opens the menu (docs, visual tests). */
   defaultOpen?: boolean;
+  /** The surface it sits on: the pill takes the other level (level-2 on level-1, level-1 on
+   *  level-2). auto (default) reads the background of the nearest filled parent. */
+  surface?: 'auto' | 'level-1' | 'level-2';
 };
 
-export function Breadcrumb({ items, onBack, backLabel = 'Back', menuLabel = 'Path', defaultOpen = false, className, ...rest }: BreadcrumbProps) {
+// The color a CSS value resolves to inside an element (so theme and scoped tokens apply).
+function resolve(inside: Element, value: string) {
+  const probe = document.createElement('span');
+  probe.style.cssText = `position:absolute;visibility:hidden;background-color:${value}`;
+  inside.appendChild(probe);
+  const color = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  return color;
+}
+
+/** Whether the nearest parent with a background is surface/level-2. */
+function onLevel2(el: HTMLElement) {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const bg = getComputedStyle(p).backgroundColor;
+    if (bg === 'transparent' || /rgba\(.*,\s*0\)$/.test(bg)) continue;
+    return bg === resolve(p, 'var(--color-surface-level-2)');
+  }
+  return false;
+}
+
+export function Breadcrumb({ items, onBack, backLabel = 'Back', menuLabel = 'Path', defaultOpen = false, surface = 'auto', className, ...rest }: BreadcrumbProps) {
   const id = useId();
   const [open, setOpen] = useState(defaultOpen);
   const root = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   useUnclipped(menu, open, { flip: true });
+
+  // surface="auto": follow the parent's fill, again when the theme changes.
+  const [autoLevel2, setAutoLevel2] = useState(false);
+  useEffect(() => {
+    if (surface !== 'auto') return;
+    const check = () => root.current && setAutoLevel2(onLevel2(root.current));
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    scheme.addEventListener('change', check);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener('change', check);
+    };
+  }, [surface]);
+  const level2 = surface === 'level-2' || (surface === 'auto' && autoLevel2);
   const Arrow = open ? IconArrowTop : IconArrowBottom;
 
   const close = (refocus: boolean) => {
@@ -73,7 +113,7 @@ export function Breadcrumb({ items, onBack, backLabel = 'Back', menuLabel = 'Pat
 
   return (
     <nav ref={root} aria-label={menuLabel} className={[styles.breadcrumb, className].filter(Boolean).join(' ')} {...rest}>
-      <div className={styles.pill}>
+      <div className={styles.pill} data-on-level-2={level2 || undefined}>
         {onBack && <Button variant="ghost" size="small" icon={IconBack} aria-label={backLabel} className={styles.back} onClick={onBack} />}
         <button
           ref={toggle}

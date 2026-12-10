@@ -1,5 +1,6 @@
 /* Breadcrumb, from Figma Components / Breadcrumb (4748:15272): a surface/level-2 pill with the
-   back button and a 16px round toggle; the path opens in a Dropdown 4px below, 16px in. */
+   back button and a 16px round toggle; the path opens in a Dropdown 4px below, 16px in. On a
+   surface/level-2 parent the pill turns level-1 (and the toggle's hover level-2), so it still shows. */
 
 .breadcrumb {
   position: relative;
@@ -13,7 +14,14 @@
   min-block-size: var(--space-xxlarge);
   padding-inline: var(--space-tiny);
   border-radius: var(--radius-full);
-  background: var(--color-surface-level-2);
+  background: var(--_pill);
+  --_pill: var(--color-surface-level-2);
+  --_toggle-hover: var(--color-surface-level-1);
+}
+
+.pill[data-on-level-2] {
+  --_pill: var(--color-surface-level-1);
+  --_toggle-hover: var(--color-surface-level-2);
 }
 
 .pill:has(.back) {
@@ -45,12 +53,12 @@
 }
 
 .toggle:hover {
-  background: var(--color-surface-level-1);
+  background: var(--_toggle-hover);
 }
 
 .toggle:focus-visible {
   outline: none;
-  background: var(--color-surface-level-1);
+  background: var(--_toggle-hover);
   box-shadow: var(--shadow-focus-primary);
 }
 

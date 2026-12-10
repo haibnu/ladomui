@@ -118,7 +118,9 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   alert: [DARK_SOFT({ en: 'the background', tr: 'zemin' }), ROLES, first()],
   avatar: [DARK_SOFT({ en: 'the initials and icon background', tr: 'baş harf ve ikon zemini' }), first()],
   badge: [TABLE_TAG, ROLES, first()],
-  breadcrumb: [OPEN_MOTION({ en: 'path menu', tr: 'Yol menüsü' }), FLIP({ en: 'path menu', tr: 'yol menüsü' }), SCROLL({ en: 'path menu', tr: 'Yol menüsü' }), UNCLIPPED({ en: 'path menu', tr: 'yol menüsü' }), ROLES, first()],
+  breadcrumb: [
+    { date: '2026-12-10', en: 'The pill takes the other surface level from what it sits on: level-1 inside a level-2 box, level-2 elsewhere (surface="auto"; set level-1 or level-2 by hand if needed). Use it on every sub-page, even one level down, in place of a lone back button.', tr: 'Zemin, üzerinde durduğu yüzeyin diğer seviyesini alıyor: level-2 bir kutunun içinde level-1, başka yerde level-2 (surface="auto"; gerekirse level-1 ya da level-2 elle verilir). Tek seviye aşağıda bile her alt sayfada tek başına geri butonu yerine kullanılıyor.' },
+    OPEN_MOTION({ en: 'path menu', tr: 'Yol menüsü' }), FLIP({ en: 'path menu', tr: 'yol menüsü' }), SCROLL({ en: 'path menu', tr: 'Yol menüsü' }), UNCLIPPED({ en: 'path menu', tr: 'yol menüsü' }), ROLES, first()],
   button: [
     DARK_SOFT({ en: 'the soft fill (ghost hover, loading, disabled)', tr: 'soft dolgu (ghost hover, loading, disabled)' }),
     {
@@ -247,7 +249,9 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     ...DIALOG,
   ],
   'bottom-nav': [DARK_SOFT({ en: 'the active pill', tr: 'aktif hap zemini' }), { ...first('2026-11-14'), en: 'First release: a bar of links at the bottom of the screen for mobile web apps. Toasts open above it.', tr: 'İlk sürüm: mobil web uygulamaları için ekranın altında bir bağlantı barı. Toast’lar onun üstünde açılır.' }],
-  'nav-menu': [DARK_SOFT({ en: 'the active item', tr: 'aktif öğe' }),
+  'nav-menu': [
+    { date: '2026-12-10', en: 'An item with as="button" (an action such as search) looks the same as a link.', tr: 'as="button" ile verilen öğe (arama gibi bir eylem) bağlantıyla aynı görünüyor.' },
+    DARK_SOFT({ en: 'the active item', tr: 'aktif öğe' }),
     SCROLL({ en: 'SidebarNav body', tr: 'SidebarNav gövdesi' }),
     {
       date: '2026-11-10',
@@ -398,6 +402,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
   ],
   'app-shell': [
+    { date: '2026-12-10', en: 'phoneMenu={false} drops the menu button and the Drawer on phones, for apps whose phone menu is a BottomNav with a More page. The page keeps clear of a BottomNav at the bottom.', tr: 'phoneMenu={false} telefonda menü butonunu ve Drawer’ı kaldırıyor; telefon menüsü More sayfalı bir BottomNav olan uygulamalar için. Sayfa alttaki BottomNav’ın altında kalmıyor.' },
     { date: '2026-12-09', pr: 74, en: 'The ground around the inset panel can be tinted with --app-shell-ground; the frame’s cover takes the same color. The frame sits over whatever the page makes sticky (up to z-index 9), so a sticky bar never covers its round corners.', tr: 'Inset panelin çevresindeki zemin --app-shell-ground ile renklendirilebiliyor; çerçevenin örtüsü de aynı rengi alıyor. Çerçeve sayfanın yapışık öğelerinin (z-index 9’a kadar) üstünde duruyor; yapışık bir çubuk yuvarlak köşeleri örtmüyor.' },
     { date: '2026-12-09', pr: 73, en: 'In the inset look the panel’s frame stays in place: the page scrolls with the window inside it, and the space around the panel always shows. A scrolling box around the shell sets --app-shell-height (e.g. 100cqb).', tr: 'Inset görünümde panelin çerçevesi yerinde duruyor: sayfa pencereyle birlikte çerçevenin içinde kayıyor, panelin çevresindeki boşluk hep görünüyor. Kayan bir kutunun içindeki kabukta --app-shell-height verilir (örneğin 100cqb).' },
     { date: '2026-11-19', pr: 60, en: 'New look, as the default (variant inset): on wider screens the page sits in a rounded panel on a gray ground and the side menu shares that ground. variant="flat" keeps the earlier look. With no header slots the header only shows on phones. The header sits in the panel lined up with the page, and its line shows once the page scrolls under it; the side menu’s Tooltips open over the page.', tr: 'Yeni görünüm, varsayılan olarak (variant inset): geniş ekranda sayfa gri bir zeminde yuvarlak köşeli bir panelde, kenar menü o zeminde. variant="flat" önceki görünümü korur. Başlık slotları boşsa başlık yalnızca telefonda görünür. Başlık panelin içinde sayfayla hizalı duruyor, çizgisi sayfa altına kayınca beliriyor; kenar menünün Tooltip’leri sayfanın üstünde açılıyor.' },

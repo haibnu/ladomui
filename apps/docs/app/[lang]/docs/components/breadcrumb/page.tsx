@@ -26,7 +26,7 @@ const COPY = {
       'The arrows are “Icon/arrow down” and “Icon/arrow up”; code uses arrow-bottom and arrow-top.',
     ],
     usage: 'Usage',
-    usageText: 'List the path from the top; the last item is the current page. Items with href render as links.',
+    usageText: 'Put it before the title of every page below the top level, even one level down; do not use a lone back button there. List the path from the top: the page the person came from (e.g. the list), then the current page (e.g. the record’s name). Items with href render as links; onBack goes to the item before the current one.',
     api: 'API reference',
     apiText: 'Breadcrumb also accepts every nav attribute.',
     a11y: 'Accessibility',
@@ -36,7 +36,7 @@ const COPY = {
       'Translate backLabel and menuLabel.',
     ],
     mapping: 'Figma to code',
-    props: { items: 'The path; the last item is the current page.', onBack: 'Back button action; hidden when omitted.', backLabel: 'Name of the back button.', menuLabel: 'Name of the nav and the menu.', defaultOpen: 'Opens the menu at first.' },
+    props: { items: 'The path; the last item is the current page.', onBack: 'Back button action; hidden when omitted.', backLabel: 'Name of the back button.', menuLabel: 'Name of the nav and the menu.', defaultOpen: 'Opens the menu at first.', surface: 'The surface it sits on; the pill takes the other level (level-1 on level-2, level-2 otherwise). auto reads the nearest filled parent.' },
   },
   tr: {
     description: 'Sayfa başlığının önündeki küçük konum kontrolü: bir geri butonu ve bulunulan sayfanın üstündeki sayfaların menüsü.',
@@ -51,7 +51,7 @@ const COPY = {
       'Oklar “Icon/arrow down” ve “Icon/arrow up”; kod arrow-bottom ve arrow-top kullanır.',
     ],
     usage: 'Kullanım',
-    usageText: 'Yolu en üstten listeleyin; son öğe bulunulan sayfadır. href’li öğeler link olur.',
+    usageText: 'Üst seviyenin altındaki her sayfanın başlığından önce kullanın, tek seviye aşağıda bile; orada tek başına geri butonu kullanmayın. Yolu en üstten listeleyin: gelinen sayfa (örneğin liste), sonra bulunulan sayfa (örneğin kaydın adı). href’li öğeler link olur; onBack bulunulan sayfadan önceki öğeye gider.',
     api: 'API',
     apiText: 'Breadcrumb tüm nav özniteliklerini de kabul eder.',
     a11y: 'Erişilebilirlik',
@@ -61,7 +61,7 @@ const COPY = {
       'backLabel ve menuLabel’ı çevirin.',
     ],
     mapping: 'Figma’dan koda',
-    props: { items: 'Yol; son öğe bulunulan sayfa.', onBack: 'Geri butonu eylemi; verilmezse gizlenir.', backLabel: 'Geri butonunun adı.', menuLabel: 'Nav’ın ve menünün adı.', defaultOpen: 'Menüyü baştan açar.' },
+    props: { items: 'Yol; son öğe bulunulan sayfa.', onBack: 'Geri butonu eylemi; verilmezse gizlenir.', backLabel: 'Geri butonunun adı.', menuLabel: 'Nav’ın ve menünün adı.', defaultOpen: 'Menüyü baştan açar.', surface: 'Üzerinde durduğu yüzey; zemin diğer seviyeyi alır (level-2 üstünde level-1, değilse level-2). auto en yakın dolu üst öğeye bakar.' },
   },
 };
 
@@ -132,6 +132,7 @@ export default async function BreadcrumbPage({ params }: Props) {
               ['backLabel', 'string', "'Back'"],
               ['menuLabel', 'string', "'Path'"],
               ['defaultOpen', 'boolean', 'false'],
+              ['surface', "'auto' | 'level-1' | 'level-2'", "'auto'"],
             ]}
             descriptions={c.props}
           />
