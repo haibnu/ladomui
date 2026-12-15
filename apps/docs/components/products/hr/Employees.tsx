@@ -277,6 +277,7 @@ function Profile({ e, tab, setTab }: { e: Employee; tab: string; setTab: (v: str
         </span>
       </div>
       <Tabs
+        moreLabel={lang === 'tr' ? 'Diğer' : 'More'}
         value={tab}
         onChange={setTab}
         items={[

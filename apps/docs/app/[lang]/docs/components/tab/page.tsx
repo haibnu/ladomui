@@ -35,7 +35,7 @@ const COPY = {
       'Figma has no focus state; code adds the primary focus ring.',
     ],
     overflow: 'When Tabs Do Not Fit',
-    overflowText: 'When the tabs are wider than their box, the row scrolls sideways with a thin scrollbar instead of wrapping or being cut off. The active tab is always in view: the row opens scrolled to it, and when the active tab changes (a click, the arrow keys or a new value) the row scrolls just enough to show it. Only the row scrolls, never the page.',
+    overflowText: 'When the tabs are wider than their box, the ones at the end that do not fit move into a More menu after the row; the row never scrolls or wraps. The tabs move in and out of the menu as the box changes size, and More is hidden when they all fit. Picking a tab in the menu opens its content like any other tab. While the active tab is in the menu, More looks active and the menu marks the tab with a check; the order of the tabs never changes. moreLabel sets the label of the menu.',
     nested: 'Tabs in Tabs',
     nestedText: 'Give a tab its own items and, while it is active, a second row of tabs opens under the first. The inner row is one step quieter by default: Secondary under Primary, Button under Secondary; subVariant changes it. Values are unique across both rows, and value and onChange carry the inner tab, so one value restores the whole path. Picking a parent tab opens the inner tab that was picked there last, or its first one. Keep it to two rows; deeper sections belong in a side menu.',
     usage: 'Usage',
@@ -46,6 +46,7 @@ const COPY = {
     a11yItems: [
       'Follows the WAI-ARIA tabs pattern: the list is a tablist, items are tabs with aria-selected, the panel is a tabpanel.',
       'Tab reaches the active tab; Arrow Left/Right, Home and End move and select.',
+      'More is a button with a menu: Tab reaches it after the row, Enter, Space or Arrow Down opens it, the arrow keys, Home and End move, Enter or Space selects and Escape closes it.',
       'Badges and the info icon are extra; keep the text label meaningful on its own.',
       'The inner row is its own tablist, named by its parent tab; Tab moves from the outer row to the inner row, then to the panel.',
     ],
@@ -59,6 +60,7 @@ const COPY = {
       subVariant: 'Type of the inner row; one step quieter than variant by default.',
       align: 'Figma Align.',
       border: 'Figma Border Bottom.',
+      moreLabel: 'Label of the menu that holds the tabs that do not fit. Not in Figma.',
     },
   },
   tr: {
@@ -75,7 +77,7 @@ const COPY = {
       'Figma’da focus durumu yok; kod primary focus halkası ekler.',
     ],
     overflow: 'Sekmeler Sığmadığında',
-    overflowText: 'Sekmeler kutularından genişse satır alt satıra geçmez ya da kesilmez; ince bir kaydırma çubuğuyla yana kayar. Aktif sekme her zaman görünür: satır ona kaydırılmış açılır, aktif sekme değişince (tıklama, ok tuşları ya da yeni bir value) satır onu gösterecek kadar kayar. Yalnızca satır kayar, sayfa değil.',
+    overflowText: 'Sekmeler kutularından genişse sondaki sığmayan sekmeler satırın sonundaki Diğer menüsünde toplanır; satır kaymaz, alt satıra da geçmez. Kutunun genişliği değiştikçe sekmeler menüye girer ya da satıra döner; hepsi sığıyorsa Diğer görünmez. Menüden seçilen sekmenin içeriği öteki sekmelerdeki gibi açılır. Aktif sekme menüdeyken Diğer aktif görünür, menüde o sekmenin yanında onay işareti olur; sekmelerin sırası hiç değişmez. Menünün etiketini moreLabel belirler.',
     nested: 'Sekme İçinde Sekme',
     nestedText: 'Bir sekmeye kendi items’ını verin; o sekme aktifken ilk satırın altında ikinci bir sekme satırı açılır. İç satır varsayılan olarak bir adım sadedir: Primary altında Secondary, Secondary altında Button; subVariant bunu değiştirir. Value’lar iki satırda da benzersizdir; value ve onChange iç sekmeyi taşır, böylece tek bir value tüm yolu geri getirir. Bir üst sekme seçilince orada en son seçilen iç sekme açılır, yoksa ilki. İki satırı geçmeyin; daha derin bölümler yan menüye aittir.',
     usage: 'Kullanım',
@@ -86,6 +88,7 @@ const COPY = {
     a11yItems: [
       'WAI-ARIA tabs desenini izler: liste tablist, öğeler aria-selected’lı tab, panel tabpanel’dir.',
       'Tab aktif sekmeye gelir; Sol/Sağ ok, Home ve End gezinip seçer.',
+      'Diğer, menü açan bir düğmedir: Tab satırdan sonra ona gelir; Enter, Boşluk ya da Aşağı ok menüyü açar, ok tuşları, Home ve End gezinir, Enter ya da Boşluk seçer, Escape kapatır.',
       'Badge ve bilgi ikonu ektir; metin label tek başına anlamlı olsun.',
       'İç satır kendi tablist’idir ve adını üst sekmesinden alır; Tab dış satırdan iç satıra, sonra panele geçer.',
     ],
@@ -99,6 +102,7 @@ const COPY = {
       subVariant: 'İç satırın tipi; varsayılan olarak variant’tan bir adım sade.',
       align: 'Figma Align.',
       border: 'Figma Border Bottom.',
+      moreLabel: 'Sığmayan sekmelerin toplandığı menünün etiketi. Figma’da yok.',
     },
   },
 };
@@ -205,6 +209,7 @@ export default async function TabPage({ params }: Props) {
               ['subVariant', "'primary' | 'secondary' | 'button'", 'one step quieter'],
               ['align', "'start' | 'center' | 'end'", "'start'"],
               ['border', 'boolean', 'false'],
+              ['moreLabel', 'ReactNode', "'More'"],
             ]}
             descriptions={c.props}
           />

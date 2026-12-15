@@ -21,7 +21,7 @@ export function TabNestedDemo() {
   ];
   return (
     <Example>
-      <Tabs items={items} defaultValue="settings" border aria-label={c.label} style={{ inlineSize: '100%' }} />
+      <Tabs items={items} defaultValue="settings" border moreLabel={lang === 'tr' ? 'Diğer' : 'More'} aria-label={c.label} style={{ inlineSize: '100%' }} />
     </Example>
   );
 }

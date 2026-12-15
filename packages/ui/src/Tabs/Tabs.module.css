@@ -1,35 +1,48 @@
 /* Tab, from Figma Components / Tab (99:14457) and Tab Item (99:14488). Every item is 40px tall;
    the inner part carries the hover and active look. */
 
-/* The row scrolls sideways when the tabs do not fit (thin ScrollArea scrollbar); the active tab
-   is scrolled into view. The row is at least as wide as its box, so Border Bottom spans it. */
-.scroller {
-  max-inline-size: 100%;
-}
-
-.tabs {
+/* The row: the tabs, then More with the tabs that do not fit. It spans its box, so Border Bottom
+   does too. Its tabs never widen a parent: the width they ask for comes from the sizer. */
+.bar {
   position: relative;
   display: flex;
-  inline-size: max-content;
+  inline-size: 0;
   min-inline-size: 100%;
   box-sizing: border-box;
 }
 
-.tabs[data-align='center'] {
+/* Before the first measure (server HTML) tabs that do not fit are cut off, not laid over the page. */
+.bar:not([data-measured]) {
+  overflow: clip;
+}
+
+.bar[data-align='center'] {
   justify-content: center;
 }
 
-.tabs[data-align='end'] {
+.bar[data-align='end'] {
   justify-content: flex-end;
 }
 
+.tabs {
+  display: flex;
+  flex: none;
+}
+
+/* A grid track of minmax(0, width of all tabs): it asks for that width, but can shrink to nothing. */
+.sizer {
+  display: grid;
+  block-size: 0;
+}
+
 /* Border Bottom: the line sits under the items; the active underline covers it. */
-.tabs[data-border] {
+.bar[data-border] {
   box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-surface-level-3);
 }
 
 .tab {
   display: flex;
+  flex: none;
   margin: 0;
   padding: var(--space-micro);
   border: none;
@@ -63,58 +76,107 @@
 }
 
 /* Primary: text tabs, the active one underlined in primary. */
-.tabs[data-variant='primary'] .tab:not(:disabled):hover {
+.bar[data-variant='primary'] .tab:not(:disabled):hover {
   color: var(--color-primary-foreground);
 }
 
-.tabs[data-variant='primary'] .tab:not(:disabled):hover .inner {
+.bar[data-variant='primary'] .tab:not(:disabled):hover .inner {
   background: var(--color-surface-level-2);
 }
 
-.tabs[data-variant='primary'] .tab[aria-selected='true'] {
+.bar[data-variant='primary'] .tab[data-selected] {
   color: var(--color-primary-foreground);
   box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-primary-line);
 }
 
 /* Secondary: pills on surface/level-1; the active one primary soft. */
-.tabs[data-variant='secondary'] .inner {
+.bar[data-variant='secondary'] .inner {
   border-radius: var(--radius-full);
   background: var(--color-surface-level-1);
 }
 
-.tabs[data-variant='secondary'] .tab:not(:disabled):hover {
+.bar[data-variant='secondary'] .tab:not(:disabled):hover {
   color: var(--color-primary-foreground);
 }
 
-.tabs[data-variant='secondary'] .tab:not(:disabled):hover .inner {
+.bar[data-variant='secondary'] .tab:not(:disabled):hover .inner {
   background: var(--color-surface-level-2);
 }
 
-.tabs[data-variant='secondary'] .tab[aria-selected='true'] {
+.bar[data-variant='secondary'] .tab[data-selected] {
   color: var(--color-primary-foreground);
 }
 
-.tabs[data-variant='secondary'] .tab[aria-selected='true'] .inner {
+.bar[data-variant='secondary'] .tab[data-selected] .inner {
   background: var(--color-primary-soft);
 }
 
 /* Button: small ghost tertiary buttons; the active one pressed. */
-.tabs[data-variant='button'] .tab {
+.bar[data-variant='button'] .tab {
   padding: var(--space-micro) var(--space-medium);
 }
 
-.tabs[data-variant='button'] .inner {
+.bar[data-variant='button'] .inner {
   padding: var(--space-tiny) var(--space-small);
   border-radius: var(--radius-form-element-small);
   font: var(--text-ui-text-small-bold);
 }
 
-.tabs[data-variant='button'] .tab:not(:disabled):hover .inner {
+.bar[data-variant='button'] .tab:not(:disabled):hover .inner {
   background: var(--color-surface-level-2);
 }
 
-.tabs[data-variant='button'] .tab[aria-selected='true'] .inner {
+.bar[data-variant='button'] .tab[data-selected] .inner {
   background: var(--color-surface-level-3);
+}
+
+/* More: the menu opens under it, above what follows (there is no z-index token yet, as in
+   Selectbox), up to ten Medium cells tall. */
+.more {
+  position: relative;
+  flex: none;
+}
+
+/* One over the line layer a Table draws on its rows. */
+.more:has([aria-expanded='true']) {
+  z-index: 2;
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-form-dropdown-top));
+  inset-inline-end: 0;
+  inline-size: max-content;
+  min-inline-size: calc(4 * var(--space-xxlarge));
+  max-block-size: calc(10 * (var(--line-height-base) + 2 * var(--space-tiny)) + 9 * var(--border-width) + 2 * var(--layout-tiny));
+}
+
+.menu[data-side='start'] {
+  inset-inline: 0 auto;
+}
+
+/* No room below in the viewport: above More, the same gap away (useUnclipped flip). */
+.menu[data-flip] {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--space-form-dropdown-top));
+}
+
+.option {
+  outline: none;
+}
+
+.option:focus-visible {
+  box-shadow: var(--shadow-focus-primary);
+}
+
+/* A tab in the menu (or More when every tab fits): out of the row and hidden, but still
+   measurable. Fixed, so it adds nothing to the scroll width of a parent. */
+.bar [data-away] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: max-content;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Disabled */
@@ -123,7 +185,7 @@
   cursor: not-allowed;
 }
 
-.tabs[data-variant='secondary'] .tab:disabled .inner {
+.bar[data-variant='secondary'] .tab:disabled .inner {
   background: none;
 }
 
