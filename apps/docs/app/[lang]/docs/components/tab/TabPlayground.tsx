@@ -45,7 +45,7 @@ export function TabPlayground() {
   return (
     <div className={styles.playground}>
       <div className={styles.stage}>
-        <Tabs aria-label="Sections" items={items} variant={variant} align={align} border={border} value={value} onChange={setValue} style={{ inlineSize: '100%' }} />
+        <Tabs aria-label="Sections" items={items} variant={variant} align={align} border={border} value={value} onChange={setValue} moreLabel={lang === 'tr' ? 'Diğer' : 'More'} style={{ inlineSize: '100%' }} />
       </div>
       <div className={styles.controls}>
         <ThemeRow />

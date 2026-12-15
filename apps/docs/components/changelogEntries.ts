@@ -294,7 +294,13 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   ],
   stepper: [DARK_SOFT({ en: 'the current step background', tr: 'geçerli adım zemini' }), ROLES, first()],
   switch: [DARK_SOFT({ en: 'the hover and error track', tr: 'hover ve hata izi' }), first()],
-  tab: [DARK_SOFT({ en: 'the selected secondary tab', tr: 'seçili secondary sekme' }),
+  tab: [
+    {
+      date: '2026-12-15',
+      en: 'Tabs that do not fit move into a More menu at the end of the row instead of scrolling sideways; picking one there opens its content. moreLabel sets the label of the menu.',
+      tr: 'Sığmayan sekmeler yana kaymak yerine satırın sonundaki Diğer menüsünde toplanıyor; oradan seçilen sekmenin içeriği açılıyor. Menünün etiketini moreLabel belirliyor.',
+    },
+    DARK_SOFT({ en: 'the selected secondary tab', tr: 'seçili secondary sekme' }),
     {
       date: '2026-11-26',
       pr: 66,

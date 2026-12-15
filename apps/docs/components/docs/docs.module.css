@@ -5,7 +5,18 @@
   margin-block: var(--space-small) var(--space-xlarge);
   border: var(--border);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+/* Rounded by its parts and clipped only at the sides, so an open menu can leave the box below. */
+.example > :first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.example > :last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 .preview {
@@ -88,11 +99,12 @@
   grid-template-columns: minmax(0, 1fr) var(--grid-column-2);
   border: var(--border);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--color-surface-level-2);
 }
 
 .stage {
+  border-start-start-radius: inherit;
   display: grid;
   place-items: center;
   min-block-size: var(--grid-column-2);
@@ -122,6 +134,10 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.playgroundWide .stage {
+  border-start-end-radius: inherit;
+}
+
 .playgroundWide .controls {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--grid-column-2), 1fr));
@@ -146,6 +162,10 @@
 @media (width < 768px) {
   .playground {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    border-start-end-radius: inherit;
   }
 
   .controls {

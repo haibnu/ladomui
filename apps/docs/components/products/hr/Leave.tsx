@@ -112,6 +112,7 @@ export function Leave() {
         }
       />
       <Tabs
+        moreLabel={lang === 'tr' ? 'Diğer' : 'More'}
         value={tab}
         onChange={(v) => setTab(v as LeaveStatus)}
         items={(['pending', 'approved', 'rejected'] as LeaveStatus[]).map((s) => ({
