@@ -297,6 +297,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   tab: [
     {
       date: '2026-12-15',
+      pr: 79,
       en: 'Tabs that do not fit move into a More menu at the end of the row instead of scrolling sideways; picking one there opens its content. moreLabel sets the label of the menu.',
       tr: 'Sığmayan sekmeler yana kaymak yerine satırın sonundaki Diğer menüsünde toplanıyor; oradan seçilen sekmenin içeriği açılıyor. Menünün etiketini moreLabel belirliyor.',
     },
