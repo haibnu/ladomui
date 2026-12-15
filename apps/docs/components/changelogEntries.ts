@@ -337,6 +337,11 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   'time-picker': [SCROLL({ en: 'hour, minute and second columns', tr: 'Saat, dakika ve saniye sütunları' }), first()],
   toast: [
     {
+      date: '2026-12-10',
+      en: 'Closing a Modal while a toast is shown no longer throws (“showPopover … disconnected popover elements”) and breaks the page; the stack goes back to the page and stays visible.',
+      tr: 'Bir toast görünürken Modal kapanınca artık hata (“showPopover … disconnected popover elements”) oluşmuyor ve sayfa çökmüyor; toast yığını sayfaya dönüp görünür kalıyor.',
+    },
+    {
       date: '2026-12-09',
       pr: 76,
       en: 'Toasts show above an open Modal and stay clickable; before, the Modal covered them.',
