@@ -23,6 +23,8 @@ export { Calendar, DatePicker, type CalendarProps, type DatePickerProps, type Da
 export { TimePicker, type TimePickerProps, type TimeValue } from './TimePicker/TimePicker';
 export { Tabs, type TabsItem, type TabsProps } from './Tabs/Tabs';
 export { BottomNav, BottomNavItem, type BottomNavItemProps, type BottomNavProps } from './BottomNav/BottomNav';
+export { BottomNavMenu, BottomNavMenuSection, BottomNavMenuItem, type BottomNavMenuProps, type BottomNavMenuSectionProps, type BottomNavMenuItemProps } from './BottomNav/BottomNavMenu';
+export { BottomNavEditor, type BottomNavEditorProps, type BottomNavEditorItem, type BottomNavEditorLabels } from './BottomNav/BottomNavEditor';
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from './Breadcrumb/Breadcrumb';
 export { Stepper, type StepperProps } from './Stepper/Stepper';
 export { Tooltip, type TooltipProps } from './Tooltip/Tooltip';

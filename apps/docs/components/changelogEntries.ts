@@ -8,6 +8,20 @@ export type ChangelogEntry = { date: string; pr?: number; en: string; tr: string
 const FIRST = { en: 'First release.', tr: 'İlk sürüm.' };
 const first = (date = '2026-10-29'): ChangelogEntry => ({ date, ...FIRST });
 
+// 2026-12-24, PR #80: modals fill the screen on phones; ConfirmModal does not.
+const PHONE_MODAL: ChangelogEntry = {
+  date: '2026-12-24',
+  pr: 80,
+  en: 'On phones a Modal fills the screen; the header and the actions stay in place while the body scrolls. ConfirmModal stays a small card.',
+  tr: 'Telefonda Modal ekranı kaplıyor; içerik kayarken başlık ve eylemler yerinde kalıyor. ConfirmModal küçük kart olarak kalıyor.',
+};
+const PHONE_MODAL_WIZARD: ChangelogEntry = {
+  date: '2026-12-24',
+  pr: 80,
+  en: 'On phones it fills the screen; the header and the buttons stay in place while the step scrolls.',
+  tr: 'Telefonda ekranı kaplıyor; adım kayarken başlık ve butonlar yerinde kalıyor.',
+};
+
 // 2026-12-09: on tablets and small desktops modals keep their desktop width instead of 375px.
 const TABLET_MODAL: ChangelogEntry = {
   date: '2026-12-09',
@@ -122,6 +136,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     { date: '2026-12-10', en: 'The pill takes the other surface level from what it sits on: level-1 inside a level-2 box, level-2 elsewhere (surface="auto"; set level-1 or level-2 by hand if needed). Use it on every sub-page, even one level down, in place of a lone back button.', tr: 'Zemin, üzerinde durduğu yüzeyin diğer seviyesini alıyor: level-2 bir kutunun içinde level-1, başka yerde level-2 (surface="auto"; gerekirse level-1 ya da level-2 elle verilir). Tek seviye aşağıda bile her alt sayfada tek başına geri butonu yerine kullanılıyor.' },
     OPEN_MOTION({ en: 'path menu', tr: 'Yol menüsü' }), FLIP({ en: 'path menu', tr: 'yol menüsü' }), SCROLL({ en: 'path menu', tr: 'Yol menüsü' }), UNCLIPPED({ en: 'path menu', tr: 'yol menüsü' }), ROLES, first()],
   button: [
+    { date: '2026-12-24', pr: 80, en: 'Two danger buttons: variant="soft" with tone="error" for steps that can be undone or redone (Delete, Remove), the solid error Button for steps that cannot (Delete Account).', tr: 'İki danger buton: geri alınabilen ya da yeniden yapılabilen adımlar (Sil, Kaldır) için variant="soft" ve tone="error", geri alınamayanlar (Hesabı Sil) için solid error Button.' },
     DARK_SOFT({ en: 'the soft fill (ghost hover, loading, disabled)', tr: 'soft dolgu (ghost hover, loading, disabled)' }),
     {
       date: '2026-11-19',
@@ -239,7 +254,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
   'item-selector': [FORM_RADIUS, ROLES, first()],
   label: [first()],
   loader: [DARK_SOFT({ en: 'the bar track and the secondary spinner background', tr: 'bar izi ve secondary spinner zemini' }), ROLES, first()],
-  modal: [TABLET_MODAL, DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
+  modal: [PHONE_MODAL, TABLET_MODAL, DARK_SOFT({ en: 'the tone badge background', tr: 'ton rozeti zemini' }),
     {
       date: '2026-11-24',
       pr: 64,
@@ -248,7 +263,9 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
     },
     ...DIALOG,
   ],
-  'bottom-nav': [DARK_SOFT({ en: 'the active pill', tr: 'aktif hap zemini' }), { ...first('2026-11-14'), en: 'First release: a bar of links at the bottom of the screen for mobile web apps. Toasts open above it.', tr: 'İlk sürüm: mobil web uygulamaları için ekranın altında bir bağlantı barı. Toast’lar onun üstünde açılır.' }],
+  'bottom-nav': [
+    { date: '2026-12-24', pr: 80, en: 'BottomNavMenu lists the pages that do not fit in the bar in a card per section, and BottomNavEditor lets people choose and order the pages in their bar.', tr: 'BottomNavMenu bara sığmayan sayfaları bölüm başına bir kartta listeliyor; BottomNavEditor ile herkes barındaki sayfaları seçip sıralıyor.' },
+    DARK_SOFT({ en: 'the active pill', tr: 'aktif hap zemini' }), { ...first('2026-11-14'), en: 'First release: a bar of links at the bottom of the screen for mobile web apps. Toasts open above it.', tr: 'İlk sürüm: mobil web uygulamaları için ekranın altında bir bağlantı barı. Toast’lar onun üstünde açılır.' }],
   'nav-menu': [
     { date: '2026-12-10', en: 'An item with as="button" (an action such as search) looks the same as a link.', tr: 'as="button" ile verilen öğe (arama gibi bir eylem) bağlantıyla aynı görünüyor.' },
     DARK_SOFT({ en: 'the active item', tr: 'aktif öğe' }),
@@ -461,6 +478,7 @@ export const CHANGELOG: Record<string, ChangelogEntry[]> = {
       tr: 'Sayarak gelen daha büyük bir rakam, isteğe bağlı birim, eğilimli oklu değişim ve çizilerek beliren bir grafik: alan, noktalı çizgi, basamak ya da çubuk; rakamın yanında ya da altında, hover ipucuyla.',
     },{ date: '2026-11-11', en: 'First release: a dashboard card with a label, a value and a note or trend.', tr: 'İlk sürüm: etiket, değer ve not ya da trend gösteren panel kartı.' }],
   'wizard-modal': [
+    PHONE_MODAL_WIZARD,
     {
       date: '2026-11-11',
       pr: 27,

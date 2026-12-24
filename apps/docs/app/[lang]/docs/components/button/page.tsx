@@ -43,7 +43,7 @@ const STATE_TOKENS = [
 ];
 
 const PROPS: [string, string, string][] = [
-  ['variant', "'solid' | 'ghost'", "'solid'"],
+  ['variant', "'solid' | 'ghost' | 'soft'", "'solid'"],
   ['tone', "'primary' | 'secondary' | 'tertiary' | 'success' | 'error' | 'warning' | 'info'", "'primary'"],
   ['size', "'large' | 'medium' | 'small' | 'tiny'", "'medium'"],
   ['children', 'ReactNode', '—'],
@@ -120,6 +120,23 @@ export default async function ButtonPage({ params }: Props) {
               ))}
             </div>
           </Example>
+
+          <h2 id="danger">{c.designer.danger}</h2>
+          <p>{c.designer.dangerText}</p>
+          <Example>
+            <Button variant="soft" tone="error">
+              {c.designer.dangerRules[0]![2]}
+            </Button>
+            <Button tone="error">{c.designer.dangerRules[1]![2]}</Button>
+          </Example>
+          <ul>
+            {c.designer.dangerRules.map(([name, text]) => (
+              <li key={name}>
+                <strong>{name}.</strong> {text}
+              </li>
+            ))}
+          </ul>
+          <p>{c.designer.dangerNote}</p>
 
           <h2 id="sizes">{c.designer.sizes}</h2>
           <Example>
@@ -217,6 +234,26 @@ export default async function ButtonPage({ params }: Props) {
                     </td>
                   </tr>
                 ))}
+                <tr>
+                  <th>soft error</th>
+                  {STATES.map((s) => (
+                    <td key={s}>
+                      <Button variant="soft" tone="error" size="small" data-state={s === 'default' ? undefined : s} tabIndex={-1}>
+                        Button
+                      </Button>
+                    </td>
+                  ))}
+                  <td>
+                    <Button variant="soft" tone="error" size="small" disabled>
+                      Button
+                    </Button>
+                  </td>
+                  <td>
+                    <Button variant="soft" tone="error" size="small" loading tabIndex={-1}>
+                      Button
+                    </Button>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -288,12 +325,29 @@ export default async function ButtonPage({ params }: Props) {
           </Example>
 
           <h3 id="ghost">{c.developer.ghost}</h3>
-          <Example code={`<Button variant="ghost">Cancel</Button>\n<Button variant="ghost" tone="error">Delete</Button>`}>
+          <Example code={`<Button variant="ghost">Cancel</Button>\n<Button variant="ghost" tone="tertiary">Skip</Button>`}>
             <Button variant="ghost">Cancel</Button>
-            <Button variant="ghost" tone="error">
-              Delete
+            <Button variant="ghost" tone="tertiary">
+              Skip
             </Button>
           </Example>
+
+          <h3 id="dev-danger">{c.designer.danger}</h3>
+          <p>{c.designer.dangerText}</p>
+          <Example code={`<Button variant="soft" tone="error">${c.designer.dangerRules[0]![2]}</Button>\n<Button tone="error">${c.designer.dangerRules[1]![2]}</Button>`}>
+            <Button variant="soft" tone="error">
+              {c.designer.dangerRules[0]![2]}
+            </Button>
+            <Button tone="error">{c.designer.dangerRules[1]![2]}</Button>
+          </Example>
+          <ul>
+            {c.designer.dangerRules.map(([name, text]) => (
+              <li key={name}>
+                <strong>{name}.</strong> {text}
+              </li>
+            ))}
+          </ul>
+          <p>{c.designer.dangerNote}</p>
 
           <h3 id="dev-sizes">{c.developer.sizes}</h3>
           <Example code={SIZES.map((s) => `<Button size="${s}">${s}</Button>`).join('\n')}>

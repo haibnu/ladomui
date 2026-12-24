@@ -72,7 +72,7 @@ export function Leave() {
       cell: (r) =>
         r.status === 'pending' ? (
           <span className={styles.actions}>
-            <Button size="small" variant="ghost" tone="error" iconLeft={IconClose} onClick={() => decide(r.id, 'rejected')}>
+            <Button size="small" variant="soft" tone="error" iconLeft={IconClose} onClick={() => decide(r.id, 'rejected')}>
               {t.reject}
             </Button>
             <Button size="small" tone="success" iconLeft={IconCheck} onClick={() => decide(r.id, 'approved')}>

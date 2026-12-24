@@ -208,6 +208,31 @@
   }
 }
 
+/* Phones: a Modal (and so a WizardModal) fills the screen. The header stays at the top and the
+   footer at the bottom, and the body scrolls between them; both keep clear of the notch and the
+   home indicator (needs viewport-fit=cover). A ConfirmModal stays a small card in the middle. */
+@media (width < 768px) {
+  .dialog[data-kind='modal']:not([data-confirm]) {
+    inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .dialog[data-kind='modal']:not([data-confirm]) .surface {
+    box-sizing: border-box;
+    block-size: 100%;
+    max-block-size: none;
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Without a body the footer still sits at the bottom. */
+  .dialog[data-kind='modal']:not([data-confirm]) .footer {
+    margin-block-start: auto;
+  }
+}
+
 /* ConfirmModal (no Figma drawing yet): the tone icon on a round soft badge above the title, as in
    Empty State Large (64px badge, 32px icon); title, description, body and actions centered; the
    close button stays in the top end corner. */

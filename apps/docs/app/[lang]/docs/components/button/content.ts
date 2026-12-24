@@ -3,7 +3,7 @@ import type { Locale } from '@/i18n';
 // Copy for the Button page, in both languages. Prop, token and Figma names stay as they are.
 const en = {
   title: 'Button',
-  description: 'Starts an action. Comes in solid and ghost variants, seven tones and four sizes, with optional icons, subtitle, dropdown arrow and loading state.',
+  description: 'Starts an action. Comes in solid and ghost variants and a soft danger one, seven tones and four sizes, with optional icons, subtitle, dropdown arrow and loading state.',
   playground: {
     variant: 'Variant',
     tone: 'Tone',
@@ -21,6 +21,7 @@ const en = {
     disabled: 'Disabled',
     figmaVariant: 'Figma variant',
     code: 'Code',
+    notInFigma: 'The soft danger button is not drawn in Figma yet.',
     stateNote: 'State is for the preview only; in the app it follows hover, press and keyboard focus.',
   },
   designer: {
@@ -35,6 +36,13 @@ const en = {
     ] as [string, string][],
     variants: 'Variants',
     variantsText: 'Solid buttons (Figma Type=Button) carry the main actions. Ghost buttons have no fill until hovered and suit secondary actions inside dense layouts. Ghost has no Information tone.',
+    danger: 'Danger Buttons',
+    dangerText: 'There are two. Pick by whether the step can be undone, not by how strong it should look.',
+    dangerRules: [
+      ['Soft Danger', 'Everyday steps that can be undone or redone: Delete, Remove, Reject.', 'Delete'],
+      ['Danger', 'Steps that cannot be undone, such as Delete Account or deleting a project for good. Ask first in a danger ConfirmModal; its main button is the solid one.', 'Delete Account'],
+    ] as [string, string, string][],
+    dangerNote: 'Use at most one solid danger button in a view. A button that only opens the confirmation follows the same rule. In menus, use the destructive Cell.',
     sizes: 'Sizes',
     states: 'States',
     statesText: 'Each tone changes its own color family per state. Focus keeps the fill and adds a 3px outside line, except Primary, which lightens and shows the focus ring.',
@@ -76,7 +84,7 @@ const en = {
     mapping: 'Figma to code',
   },
   props: {
-    variant: 'Figma 🎛 Type. solid = Button, ghost = Ghost.',
+    variant: 'Figma 🎛 Type. solid = Button, ghost = Ghost. soft is the soft danger button, with tone="error" only.',
     tone: 'Figma 💅 Style. Ghost has no info.',
     size: 'Figma 👕 Size.',
     children: 'The label.',
@@ -94,7 +102,7 @@ export type ButtonCopy = typeof en;
 
 const tr: ButtonCopy = {
   title: 'Button',
-  description: 'Bir eylemi başlatır. Solid ve ghost tipleri, yedi ton ve dört boyutu var; isteğe bağlı ikon, alt yazı, açılır ok ve yükleniyor durumu destekler.',
+  description: 'Bir eylemi başlatır. Solid ve ghost tipleri, yumuşak danger tipi, yedi ton ve dört boyutu var; isteğe bağlı ikon, alt yazı, açılır ok ve yükleniyor durumu destekler.',
   playground: {
     variant: 'Tip',
     tone: 'Ton',
@@ -112,6 +120,7 @@ const tr: ButtonCopy = {
     disabled: 'Pasif',
     figmaVariant: 'Figma varyantı',
     code: 'Kod',
+    notInFigma: 'Yumuşak danger butonu Figma’da henüz çizilmedi.',
     stateNote: 'Durum sadece önizleme içindir; uygulamada üzerine gelme, basma ve klavye odağıyla kendiliğinden değişir.',
   },
   designer: {
@@ -126,6 +135,13 @@ const tr: ButtonCopy = {
     ],
     variants: 'Tipler',
     variantsText: 'Solid butonlar (Figma Type=Button) ana eylemler içindir. Ghost butonların üzerine gelinene kadar dolgusu yoktur; yoğun yerleşimlerde ikincil eylemlere uyar. Ghost’ta Information tonu yoktur.',
+    danger: 'Danger Butonları',
+    dangerText: 'İki tane var. Ne kadar güçlü görünmesi gerektiğine göre değil, adımın geri alınıp alınamadığına göre seçin.',
+    dangerRules: [
+      ['Yumuşak Danger', 'Geri alınabilen ya da yeniden yapılabilen gündelik adımlar: Sil, Kaldır, Reddet.', 'Sil'],
+      ['Danger', 'Hesabı Sil ya da projeyi kalıcı silmek gibi geri dönüşü olmayan adımlar. Önce danger tonunda bir ConfirmModal ile sorun; ana butonu da bu dolgulu buton olur.', 'Hesabı Sil'],
+    ],
+    dangerNote: 'Bir ekranda en fazla bir dolgulu danger butonu kullanın. Yalnız onay penceresini açan buton da aynı kurala uyar. Menülerde destructive Cell kullanın.',
     sizes: 'Boyutlar',
     states: 'Durumlar',
     statesText: 'Her ton, durumlara göre kendi renk ailesinde değişir. Odak durumunda dolgu kalır ve dışa 3px çizgi eklenir; Primary ise açılır ve odak halkası gösterir.',
@@ -167,7 +183,7 @@ const tr: ButtonCopy = {
     mapping: 'Figma’dan koda',
   },
   props: {
-    variant: 'Figma 🎛 Type. solid = Button, ghost = Ghost.',
+    variant: 'Figma 🎛 Type. solid = Button, ghost = Ghost. soft yumuşak danger butonudur, yalnız tone="error" ile.',
     tone: 'Figma 💅 Style. Ghost’ta info yoktur.',
     size: 'Figma 👕 Size.',
     children: 'Buton metni.',

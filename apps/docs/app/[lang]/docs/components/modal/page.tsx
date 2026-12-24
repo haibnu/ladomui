@@ -13,10 +13,10 @@ const COPY = {
   en: {
     description: 'A dialog in the middle of the page, over a dimmed overlay: a confirmation, a short form, a message that needs an answer.',
     sizes: 'Sizes',
-    sizesText: 'Small, Medium and Large follow the modal size tokens: 433, 657 and 1105px on desktop and tablet (never wider than the screen minus a margin), 375px on mobile. The header has the title, an optional description and the close button; the footer holds the actions, the main one last.',
+    sizesText: 'Small, Medium and Large follow the modal size tokens: 433, 657 and 1105px on desktop and tablet (never wider than the screen minus a margin). On phones (below 768px) a Modal fills the screen, with the header at the top and the actions at the bottom while the body scrolls between them; a ConfirmModal stays a small card in the middle. The header has the title, an optional description and the close button; the footer holds the actions, the main one last.',
     tokens: 'Tokens',
     usage: 'Usage',
-    usageText: 'Keep the open state in the page and close it in onClose. Use a ghost tertiary Button for the secondary action and a solid one for the main action; the error tone for destructive actions.',
+    usageText: 'Keep the open state in the page and close it in onClose. Use a ghost tertiary Button for the secondary action and a solid one for the main action; for destructive actions the soft error Button when the step can be undone, the solid one when it cannot.',
     api: 'API reference',
     apiText: 'Modal also accepts every dialog attribute.',
     a11y: 'Accessibility',
@@ -31,7 +31,7 @@ const COPY = {
       title: 'Confirm Modal',
       text: 'ConfirmModal is a small Modal for a question or a notice: a round tone icon above the title, the title, text and actions centered, and the close button in the top corner. It has no Figma drawing yet; the icon badge follows Empty State Large (64px badge, 32px icon).',
       tones: [
-        ['danger', 'Serious, often irreversible steps such as deleting. Red warning icon; pair it with an error-tone main Button.'],
+        ['danger', 'Serious, often irreversible steps such as deleting. Red warning icon; the main Button is the solid error one when the step cannot be undone, the soft one when it can.'],
         ['warning', 'Sensitive steps such as changing an owner or a permission. Amber icon.'],
         ['info', 'Notices such as a new version. Blue info icon.'],
         ['default', 'General questions such as leaving a page. A question mark in the brand color.'],
@@ -43,10 +43,10 @@ const COPY = {
   tr: {
     description: 'Kararmış bir overlay üzerinde, sayfanın ortasında bir diyalog: bir onay, kısa bir form, cevap bekleyen bir mesaj.',
     sizes: 'Boyutlar',
-    sizesText: 'Small, Medium ve Large modal boyut tokenlarını izler: masaüstünde ve tablette 433, 657 ve 1105px (ekrandan kenar boşluğu kadar dar kalır), mobilde 375px. Başlıkta başlık, isteğe bağlı açıklama ve kapatma butonu; alt bölümde eylemler, ana eylem en sonda.',
+    sizesText: 'Small, Medium ve Large modal boyut tokenlarını izler: masaüstünde ve tablette 433, 657 ve 1105px (ekrandan kenar boşluğu kadar dar kalır). Telefonda (768px altı) Modal ekranı kaplar: başlık üstte, eylemler altta sabit durur, içerik arada kayar; ConfirmModal ortada küçük bir kart olarak kalır. Başlıkta başlık, isteğe bağlı açıklama ve kapatma butonu; alt bölümde eylemler, ana eylem en sonda.',
     tokens: 'Tokenlar',
     usage: 'Kullanım',
-    usageText: 'Açık durumunu sayfada tutun, onClose içinde kapatın. İkincil eylem için ghost tertiary, ana eylem için solid bir Button kullanın; geri alınamaz eylemlerde error tonu.',
+    usageText: 'Açık durumunu sayfada tutun, onClose içinde kapatın. İkincil eylem için ghost tertiary, ana eylem için solid bir Button kullanın; silme gibi eylemlerde adım geri alınabiliyorsa soft error, alınamıyorsa solid error Button.',
     api: 'API',
     apiText: 'Modal tüm dialog özniteliklerini de kabul eder.',
     a11y: 'Erişilebilirlik',
@@ -61,7 +61,7 @@ const COPY = {
       title: 'Confirm Modal',
       text: 'ConfirmModal, bir soru ya da bildirim için küçük bir Modal: başlığın üstünde tonun yuvarlak ikonu; başlık, metin ve eylemler ortalı; kapatma butonu üst köşede. Henüz Figma çizimi yok; ikon zemini Empty State Large’ı izler (64px zemin, 32px ikon).',
       tones: [
-        ['danger', 'Silme gibi ciddi, çoğu zaman geri alınamaz adımlar. Kırmızı uyarı ikonu; ana eylem için error tonunda bir Button kullanın.'],
+        ['danger', 'Silme gibi ciddi, çoğu zaman geri alınamaz adımlar. Kırmızı uyarı ikonu; ana eylem, adım geri alınamıyorsa solid error, alınabiliyorsa soft error Button’dır.'],
         ['warning', 'Sahip ya da yetki değiştirmek gibi hassas adımlar. Turuncu ikon.'],
         ['info', 'Yeni sürüm gibi bildirimler. Mavi bilgi ikonu.'],
         ['default', 'Sayfadan çıkmak gibi genel sorular. Marka renginde soru işareti.'],

@@ -13,7 +13,7 @@ const COPY = {
     description: 'A task in steps inside a Modal: a Stepper on top, the current step’s content, and Back and Next in the footer.',
     behavior: 'Behavior',
     behaviorItems: [
-      'The Stepper sits in the header between the title and the close button; the description goes under them at full width. On phones the Stepper moves under the description.',
+      'The Stepper sits in the header between the title and the close button; the description goes under them at full width. On phones the Modal fills the screen and the Stepper moves under the description.',
       'The title keeps one line and is cut with an ellipsis (the full title shows on hover). If it is cut, use a shorter title or a larger size; in development the console says so.',
       'The first step offers Cancel, the others Back. Next moves one step on; on finishStep the primary button is the finish action.',
       'Steps after finishStep are a result: the footer has only Close. Without them, finish is the last step and onFinish usually closes the Modal.',
@@ -30,7 +30,7 @@ const COPY = {
       'It is a Modal: focus moves into the dialog and returns to the button that opened it; title and description name and describe it.',
       'The Stepper is an ordered list that marks the current step with aria-current="step".',
       'Give a busy step’s Loader a label that says what is happening, so screen readers announce it.',
-      'Use finishTone="error" when finishing deletes or cannot be undone.',
+      'Use finishTone="error" when finishing cannot be undone.',
     ],
     props: {
       open: 'Shows the Modal.',
@@ -54,7 +54,7 @@ const COPY = {
     description: 'Modal içinde adım adım ilerleyen bir iş: üstte Stepper, ortada mevcut adımın içeriği, altta Geri ve İleri.',
     behavior: 'Davranış',
     behaviorItems: [
-      'Stepper başlıkta, başlık ile kapatma butonu arasında durur; açıklama altlarında tam genişliktedir. Telefonda Stepper açıklamanın altına geçer.',
+      'Stepper başlıkta, başlık ile kapatma butonu arasında durur; açıklama altlarında tam genişliktedir. Telefonda Modal ekranı kaplar ve Stepper açıklamanın altına geçer.',
       'Başlık tek satırda kalır ve sığmazsa üç noktayla kesilir (tam başlık üzerine gelince görünür). Kesiliyorsa daha kısa bir başlık ya da bir büyük boy kullanın; geliştirme sırasında konsol bunu söyler.',
       'İlk adımda Vazgeç, diğerlerinde Geri butonu bulunur. İleri bir adım ilerletir; finishStep adımında birincil buton bitirme eylemidir.',
       'finishStep’ten sonraki adımlar bir sonuçtur: altta yalnızca Kapat vardır. Bu adımlar yoksa bitirme son adımdadır ve onFinish genellikle Modal’ı kapatır.',
@@ -71,7 +71,7 @@ const COPY = {
       'Bir Modal’dır: odak diyaloğa girer ve kapanınca açan butona döner; title ve description ona ad ve açıklama verir.',
       'Stepper, mevcut adımı aria-current="step" ile işaretleyen sıralı bir listedir.',
       'Meşgul bir adımdaki Loader’a ne olduğunu anlatan bir label verin ki ekran okuyucular okusun.',
-      'Bitirme bir şey siliyor ya da geri alınamıyorsa finishTone="error" kullanın.',
+      'Bitirme geri alınamıyorsa finishTone="error" kullanın.',
     ],
     props: {
       open: 'Modal’ı gösterir.',

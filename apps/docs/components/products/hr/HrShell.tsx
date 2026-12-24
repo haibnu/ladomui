@@ -28,6 +28,7 @@ import { HR_COPY } from './copy';
 import { HrHeaderSlots } from './HrHeader';
 import { HrSearch } from './HrSearch';
 import { LEAVES, employee } from './data';
+import { usePhoneTabs } from './phoneTabs';
 import styles from './hr.module.css';
 
 const PAGES = [
@@ -42,8 +43,11 @@ const PAGES = [
 
 export const SOON = [IconAnalytics, IconLead, IconTransactions];
 
-/** On phones the first four pages are in the BottomNav; the rest are listed on the More page. */
-export const PHONE_PAGES = 4;
+/** On phones the person's chosen pages are in the BottomNav; the rest are listed on the More page. */
+export function useHrTabs() {
+  const [keys, setKeys] = usePhoneTabs(PAGES.map((p) => p.key));
+  return { keys, setKeys, tabs: keys.map((key) => PAGES.find((p) => p.key === key)!), rest: PAGES.filter((p) => !keys.includes(p.key)) };
+}
 export { PAGES };
 
 /** Opens the search Modal; the More page lists search with the other items of the menu foot. */
@@ -60,6 +64,7 @@ export function HrShell({ children }: { children: ReactNode }) {
   const base = href(lang, '/products/hr');
   const pending = LEAVES.filter((l) => l.status === 'pending').length;
   const me = employee('e14');
+  const { tabs, rest } = useHrTabs();
   const [collapsed, setCollapsed] = useState(false);
   const [titleSlot, setTitleSlot] = useState<HTMLElement | null>(null);
   const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null);
@@ -131,7 +136,7 @@ export function HrShell({ children }: { children: ReactNode }) {
           {children}
         </AppShell>
         <BottomNav aria-label={c.nav.phoneNav} mobileOnly>
-          {PAGES.slice(0, PHONE_PAGES).map((p) => {
+          {tabs.map((p) => {
             const Icon = p.icon;
             const to = base + p.path;
             return (
@@ -144,7 +149,8 @@ export function HrShell({ children }: { children: ReactNode }) {
             as={Link}
             href={`${base}/more`}
             icon={<IconDots />}
-            current={pathname === `${base}/more` || PAGES.slice(PHONE_PAGES).some((p) => pathname === base + p.path)}
+            badge={rest.some((p) => p.key === 'leave') && pending ? pending : undefined}
+            current={pathname.startsWith(`${base}/more`) || rest.some((p) => pathname === base + p.path)}
           >
             {c.nav.more}
           </BottomNavItem>

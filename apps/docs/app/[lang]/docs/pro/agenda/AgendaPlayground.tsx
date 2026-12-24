@@ -250,7 +250,7 @@ export function AgendaPlayground() {
               e.readOnly ? null : (
                 <Button
                   size="small"
-                  variant="ghost"
+                  variant="soft"
                   tone="error"
                   iconLeft={IconDelete}
                   onClick={() => {
