@@ -1,0 +1,195 @@
+/* BottomNavMenu and BottomNavEditor, built from existing parts (no Figma drawing yet): caption
+   titles over cards of rows, surface/level-1 with a line around and between the rows. */
+
+.menu,
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-default);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tiny);
+  min-inline-size: 0;
+}
+
+.section > .title {
+  margin: 0;
+  padding-inline: var(--space-medium);
+  font: var(--text-ui-caption);
+  text-transform: var(--text-ui-caption-text-transform);
+  color: var(--color-foreground-low-emphasis);
+}
+
+.card {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--color-surface-level-1);
+  border: var(--border-width) solid var(--color-surface-level-3);
+  border-radius: var(--radius-card);
+}
+
+.cell + .cell {
+  border-block-start: var(--border-width) solid var(--color-surface-level-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-small);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(var(--line-height-base) + 2 * var(--space-small));
+  margin: 0;
+  padding: var(--space-small) var(--space-medium);
+  border: 0;
+  font: var(--text-ui-text-regular);
+  text-align: start;
+  text-decoration: none;
+  color: var(--color-foreground-high-emphasis);
+  background: transparent;
+}
+
+.link {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--motion-fade-default);
+}
+
+.link:is(:hover, :active) {
+  background: var(--color-surface-level-2);
+}
+
+/* Inside the row: the card clips what is drawn outside it. */
+.link:focus-visible {
+  outline: calc(2 * var(--border-width)) solid var(--color-primary-line);
+  outline-offset: calc(-2 * var(--border-width));
+  border-radius: var(--radius-card);
+}
+
+.link[aria-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--color-foreground-low-emphasis);
+  background: transparent;
+}
+
+.icon,
+.arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-foreground-medium-emphasis);
+}
+
+.link[aria-disabled='true'] .icon {
+  color: inherit;
+}
+
+.icon > svg {
+  inline-size: var(--space-large);
+  block-size: var(--space-large);
+}
+
+.arrow > svg {
+  inline-size: var(--space-medium);
+  block-size: var(--space-medium);
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle,
+.note {
+  font: var(--text-ui-text-small-regular);
+  color: var(--color-foreground-medium-emphasis);
+}
+
+.note {
+  margin: 0;
+  padding-inline: var(--space-medium);
+}
+
+/* BottomNavEditor: rows with a grip at the start and a small button at the end. */
+.edit {
+  padding-block: var(--space-tiny);
+  padding-inline-end: var(--space-small);
+}
+
+.tabs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs > .cell,
+.last {
+  border-block-end: 0;
+}
+
+.last {
+  border-block-start: var(--border-width) solid var(--color-surface-level-3);
+}
+
+.cell[data-dragging] {
+  position: relative;
+  background: var(--color-surface-level-2);
+  box-shadow: var(--shadow-depth-md);
+}
+
+.cell[data-dragging] .grip {
+  cursor: grabbing;
+}
+
+/* The grip's touch area is the row's full height; the page does not scroll while it is held. */
+.grip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  margin-block: calc(-1 * var(--space-tiny));
+  margin-inline: calc(-1 * var(--space-medium)) calc(-1 * var(--space-small));
+  padding: 0 var(--space-small);
+  border: 0;
+  color: var(--color-foreground-low-emphasis);
+  background: transparent;
+  touch-action: none;
+}
+
+button.grip {
+  cursor: grab;
+}
+
+button.grip:focus-visible {
+  outline: calc(2 * var(--border-width)) solid var(--color-primary-line);
+  outline-offset: calc(-2 * var(--border-width));
+  border-radius: var(--radius-card);
+}
+
+.grip > svg {
+  inline-size: var(--space-large);
+  block-size: var(--space-large);
+}
+
+.reset {
+  align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}
