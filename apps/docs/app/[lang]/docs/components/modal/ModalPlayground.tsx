@@ -33,9 +33,13 @@ export function ModalPlayground({ kind = 'modal' }: { kind?: 'modal' | 'drawer' 
       <Button variant="ghost" tone="tertiary" onClick={() => setOpen(false)}>
         {c.cancel}
       </Button>
-      <Button tone={drawer ? 'primary' : 'error'} onClick={() => setOpen(false)}>
-        {drawer ? c.apply : c.confirm}
-      </Button>
+      {drawer ? (
+        <Button onClick={() => setOpen(false)}>{c.apply}</Button>
+      ) : (
+        <Button variant="soft" tone="error" onClick={() => setOpen(false)}>
+          {c.confirm}
+        </Button>
+      )}
     </>
   );
   const shared = {

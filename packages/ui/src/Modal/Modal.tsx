@@ -131,7 +131,8 @@ export type ConfirmModalProps = Omit<DialogProps, 'headerContent' | 'media'> & {
 };
 
 /** A small, centered question or notice ("Delete Project?") with a round tone icon above the title
- * and its actions under the text. Give danger confirmations an error-tone main Button. No Figma drawing yet. */
+ * and its actions under the text. The main Button of a danger confirmation is
+ * the solid error one when the step cannot be undone, the soft one when it can. No Figma drawing yet. */
 export function ConfirmModal({ tone = 'default', icon, ...props }: ConfirmModalProps) {
   const ToneIcon = CONFIRM_ICONS[tone];
   return <Dialog data-kind="modal" data-size="small" data-confirm={tone} media={icon ?? <ToneIcon />} {...props} />;
