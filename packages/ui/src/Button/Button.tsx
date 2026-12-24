@@ -13,7 +13,13 @@ type Icon = ComponentType<IconProps>;
 
 type Look =
   | { /** Figma 🎛 Type=Button. */ variant?: 'solid'; tone?: ButtonTone }
-  | { /** Figma 🎛 Type=Ghost. Ghost has no info tone in Figma. */ variant: 'ghost'; tone?: Exclude<ButtonTone, 'info'> };
+  | { /** Figma 🎛 Type=Ghost. Ghost has no info tone in Figma. */ variant: 'ghost'; tone?: Exclude<ButtonTone, 'info'> }
+  | {
+      /** The soft danger button, for steps that can be undone or redone (Delete, Remove). The solid error
+       * button is for steps that cannot be undone (Delete Account). Error only; no Figma drawing yet. */
+      variant: 'soft';
+      tone: 'error';
+    };
 
 type Content =
   | {

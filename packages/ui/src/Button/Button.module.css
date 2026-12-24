@@ -308,12 +308,38 @@
   --_sub: var(--_c-tint);
 }
 
+/* Soft danger (variant="soft", error only): a pale red fill with red text. The fill steps are the tone
+   mixed into its soft color, so they work in Light and Dark. */
+.button[data-variant='soft'] {
+  --_bg: color-mix(in srgb, var(--_c) 5%, var(--_c-soft));
+  --_fg: var(--color-error-soft-foreground);
+  --_sub: var(--_fg);
+  --_shadow: none;
+}
+
+.button[data-variant='soft']:is(:hover, [data-state='hover']) {
+  --_bg: color-mix(in srgb, var(--_c) 10%, var(--_c-soft));
+}
+
+.button[data-variant='soft']:is(:active, [data-state='pressed']) {
+  --_bg: color-mix(in srgb, var(--_c) 18%, var(--_c-soft));
+}
+
+.button[data-variant='soft']:is(:focus-visible, [data-state='focus']) {
+  --_shadow: var(--shadow-focus-error);
+}
+
+.button[data-variant='soft']:disabled {
+  --_bg: var(--_c-soft);
+  --_fg: color-mix(in srgb, var(--color-error-soft-foreground) 40%, var(--_c-soft));
+}
+
 /* Loading: soft fill, label kept for size but hidden, spinning loader in the middle. */
 .button[data-loading] {
   cursor: progress;
 }
 
-.button[data-loading][data-variant='solid'] {
+.button[data-loading]:is([data-variant='solid'], [data-variant='soft']) {
   --_bg: var(--_c-soft);
   --_shadow: none;
 }

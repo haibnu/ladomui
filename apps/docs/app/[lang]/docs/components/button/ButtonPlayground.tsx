@@ -36,7 +36,7 @@ export function ButtonPlayground() {
   const { view } = useView();
   const c = buttonCopy[lang].playground;
 
-  const [variant, setVariant] = useState<'solid' | 'ghost'>('solid');
+  const [variant, setVariant] = useState<'solid' | 'ghost' | 'soft'>('solid');
   const [tone, setTone] = useState<ButtonTone>('primary');
   const [size, setSize] = useState<ButtonSize>('medium');
   const [state, setState] = useState<State>('default');
@@ -50,8 +50,8 @@ export function ButtonPlayground() {
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
-  const tones = variant === 'ghost' ? TONES.filter((t) => t !== 'info') : TONES;
-  const safeTone = variant === 'ghost' && tone === 'info' ? 'primary' : tone;
+  const tones: ButtonTone[] = variant === 'soft' ? ['error'] : variant === 'ghost' ? TONES.filter((t) => t !== 'info') : TONES;
+  const safeTone = variant === 'soft' ? 'error' : variant === 'ghost' && tone === 'info' ? 'primary' : tone;
 
   const common = {
     size,
@@ -59,41 +59,25 @@ export function ButtonPlayground() {
     disabled,
     'data-state': state === 'default' ? undefined : state,
   };
-  const preview =
-    variant === 'ghost' ? (
-      iconOnly ? (
-        <Button variant="ghost" tone={safeTone as Exclude<ButtonTone, 'info'>} icon={ICONS[onlyIcon]!} aria-label={label} {...common} />
-      ) : (
-        <Button
-          variant="ghost"
-          tone={safeTone as Exclude<ButtonTone, 'info'>}
-          iconLeft={iconLeft ? ICONS[iconLeft] : undefined}
-          iconRight={iconRight ? ICONS[iconRight] : undefined}
-          subtitle={subtitle || undefined}
-          dropdown={dropdown}
-          {...common}
-        >
-          {label}
-        </Button>
-      )
-    ) : iconOnly ? (
-      <Button tone={safeTone} icon={ICONS[onlyIcon]!} aria-label={label} {...common} />
-    ) : (
-      <Button
-        tone={safeTone}
-        iconLeft={iconLeft ? ICONS[iconLeft] : undefined}
-        iconRight={iconRight ? ICONS[iconRight] : undefined}
-        subtitle={subtitle || undefined}
-        dropdown={dropdown}
-        {...common}
-      >
-        {label}
-      </Button>
-    );
+  const look = (variant === 'solid' ? { tone: safeTone } : { variant, tone: safeTone }) as { tone: ButtonTone };
+  const preview = iconOnly ? (
+    <Button {...look} icon={ICONS[onlyIcon]!} aria-label={label} {...common} />
+  ) : (
+    <Button
+      {...look}
+      iconLeft={iconLeft ? ICONS[iconLeft] : undefined}
+      iconRight={iconRight ? ICONS[iconRight] : undefined}
+      subtitle={subtitle || undefined}
+      dropdown={dropdown}
+      {...common}
+    >
+      {label}
+    </Button>
+  );
 
   // Code for developers
   const props = [
-    variant === 'ghost' && 'variant="ghost"',
+    variant !== 'solid' && `variant="${variant}"`,
     safeTone !== 'primary' && `tone="${safeTone}"`,
     size !== 'medium' && `size="${size}"`,
     iconOnly && `icon={${componentName(onlyIcon)}}`,
@@ -117,7 +101,7 @@ export function ButtonPlayground() {
     .join('\n');
 
   // Figma variant for designers
-  const figma = [
+  const figma = variant === 'soft' ? c.notInFigma : [
     `🎛 Type=${variant === 'ghost' ? 'Ghost' : 'Button'}`,
     `💅 Style=${FIGMA_STYLE[safeTone]}`,
     `👕 Size=${cap(size)}`,
@@ -137,7 +121,7 @@ export function ButtonPlayground() {
       <div className={styles.stage}>{preview}</div>
       <div className={styles.controls}>
         <ThemeRow />
-        <ControlSelect label={c.variant} value={variant} options={['solid', 'ghost'] as const} onChange={setVariant} />
+        <ControlSelect label={c.variant} value={variant} options={['solid', 'ghost', 'soft'] as const} onChange={setVariant} />
         <ControlSelect label={c.tone} value={safeTone} options={tones} onChange={setTone} />
         <ControlSelect label={c.size} value={size} options={SIZES} onChange={setSize} />
         <ControlSelect label={c.state} value={state} options={STATES} onChange={setState} />
