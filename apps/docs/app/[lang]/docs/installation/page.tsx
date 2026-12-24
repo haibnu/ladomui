@@ -102,6 +102,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 <html data-theme="light">         {/* force Light */}
 <html data-density="narrow">      {/* Narrow density */}
 <html data-device="mobile">       {/* force a device mode; otherwise it follows the width */}`,
+  selectable: `<span data-selectable>TR33 0006 1005 1978 6457 8413 26</span>`,
   styling: `.card {
   padding: var(--space-medium);
   border-radius: var(--radius-card);
@@ -182,6 +183,7 @@ const COPY = {
     updateText: 'Updates are not pushed to your project; you pull them. The CLI remembers every file it wrote, so update replaces the files you have not touched and keeps the ones you changed. diff shows how your copy differs from the latest; --overwrite takes the latest anyway.',
     modes: '5. Themes and modes',
     modesText: 'Set the modes on <html>. Device modes follow the window width (Mobile below 768px, Tablet below 1280px) unless data-device forces one.',
+    installed: 'In an app added to the home screen (PWA), a long press on a phone or tablet does not select text or open link previews, so it feels like a native app. Fields stay selectable; mark other content people copy, such as an IBAN or a phone number, with data-selectable.',
     styling: 'Your own styles',
     stylingText: 'Use the tokens in your CSS so your screens follow the same scale and themes. Every token is listed under Foundations.',
     vite: 'Other bundlers (Vite)',
@@ -270,6 +272,7 @@ const COPY = {
     updateText: 'Güncellemeler projenize kendiliğinden gelmez; siz çekersiniz. CLI yazdığı her dosyayı hatırlar: update dokunmadığınız dosyaları yeniler, değiştirdiklerinizi korur. diff kopyanızın son sürümden farkını gösterir; --overwrite yine de son sürümü alır.',
     modes: '5. Temalar ve modlar',
     modesText: 'Modları <html> üzerine verin. Cihaz modları, data-device biri zorlamadıkça pencere genişliğini izler (768px altı Mobile, 1280px altı Tablet).',
+    installed: 'Ana ekrana eklenen uygulamada (PWA) telefon ve tablette basılı tutmak yazı seçmez, bağlantı önizlemesi açmaz; uygulama yerel bir uygulama gibi davranır. Form alanlarında seçim açık kalır; IBAN ya da telefon numarası gibi kopyalanan içeriği data-selectable ile işaretleyin.',
     styling: 'Kendi stilleriniz',
     stylingText: 'Ekranlarınız aynı ölçeği ve temaları izlesin diye CSS’inizde tokenları kullanın. Tüm tokenlar Foundations altında listelenir.',
     vite: 'Diğer bundler’lar (Vite)',
@@ -347,6 +350,8 @@ export default async function InstallationPage({ params }: Props) {
       <h2 id="modes">{c.modes}</h2>
       <p>{c.modesText}</p>
       <CodeBlock code={CODE.modes} />
+      <p>{c.installed}</p>
+      <CodeBlock code={CODE.selectable} />
       <h3 id="styling">{c.styling}</h3>
       <p>{c.stylingText}</p>
       <CodeBlock code={CODE.styling} />
